@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+#
+# Builds the ISO in a privileged container, on a copy of this directory:
+# only the ISO comes back, in iso/out/.
+#
+# CONTAINER_ENGINE  docker (default) or podman
+# BUILDER_IMAGE     default debian:trixie
+# CACHE_VOLUME      default scirocco-lb-cache
+
+set -euo pipefail
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+output_dir="${script_dir}/out"
+
+container_engine="${CONTAINER_ENGINE:-docker}"
+builder_image="${BUILDER_IMAGE:-debian:trixie}"
+cache_volume="${CACHE_VOLUME:-scirocco-lb-cache}"
+
+mkdir -p "${output_dir}"
+
+# Expanded inside the container.
+# shellcheck disable=SC2016
+build_script='
+set -euo pipefail
+
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get install --yes --no-install-recommends live-build
+
+mkdir -p /work
+cp -a /src/auto /src/config /work/
+cd /work
+
+ln -s /cache cache
+lb config
+lb build
+
+cp scirocco-amd64.hybrid.iso /out/
+chown "${HOST_UID}:${HOST_GID}" /out/scirocco-amd64.hybrid.iso
+'
+
+"${container_engine}" run --rm --privileged \
+	--env HOST_UID="$(id -u)" \
+	--env HOST_GID="$(id -g)" \
+	--volume "${script_dir}:/src:ro" \
+	--volume "${output_dir}:/out" \
+	--volume "${cache_volume}:/cache" \
+	"${builder_image}" \
+	bash -c "${build_script}"
+
+echo "ISO: ${output_dir}/scirocco-amd64.hybrid.iso"

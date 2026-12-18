@@ -1,0 +1,25 @@
+#!/bin/sh
+
+set -e
+
+# Firmware only from base.list.chroot.
+lb config noauto \
+	--mode debian \
+	--distribution trixie \
+	--architecture amd64 \
+	--archive-areas "main contrib non-free non-free-firmware" \
+	--security true \
+	--updates true \
+	--debootstrap-options "--include=ca-certificates" \
+	--linux-flavours amd64 \
+	--firmware-chroot false \
+	--firmware-binary false \
+	--binary-images iso-hybrid \
+	--bootloaders "grub-efi,syslinux" \
+	--uefi-secure-boot enable \
+	--image-name scirocco \
+	--iso-application "Scirocco" \
+	--iso-publisher "Scirocco; https://sciroccoos.org" \
+	--iso-volume "Scirocco 13" \
+	--bootappend-live "boot=live components username=scirocco hostname=scirocco" \
+	"${@}"

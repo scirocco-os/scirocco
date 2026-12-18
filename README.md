@@ -14,6 +14,20 @@ by, the Debian Project, the Niri developers or Dux Labs.
 
 Early work. There is no release yet.
 
+## Building the ISO
+
+Requires Docker or Podman. QEMU and OVMF are needed only to boot the image.
+
+```sh
+make iso                          # build iso/out/scirocco-amd64.hybrid.iso
+make iso CONTAINER_ENGINE=podman  # Podman, run as root
+make run                          # boot it in QEMU with UEFI
+make clean                        # remove iso/out
+```
+
+Niri needs a 3D-capable GPU: `make run` uses `virtio-vga-gl`.
+The live session logs in as `scirocco` (password `live`).
+
 ## Credits
 
 - [Debian](https://www.debian.org), the base of everything.
