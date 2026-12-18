@@ -1,0 +1,5 @@
+# Build time only. Blocks unwanted Recommends: GNOME Shell and gdm3 (GNOME
+# portal), systemsettings (Calamares), fuzzel (niri).
+Package: gdm3 gnome-shell budgie-desktop systemsettings fuzzel
+Pin: release *
+Pin-Priority: -1
