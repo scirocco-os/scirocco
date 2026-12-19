@@ -41,7 +41,7 @@ jobs:
           cd release
           sha256sum "${iso}" > SHA256SUMS
 
-      # A draft: the release notes are written and the release published by hand.
+      # Draft: notes and publishing are manual.
       - name: Create the draft release
         env:
           GH_TOKEN: ${{ github.token }}

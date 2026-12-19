@@ -1,9 +1,8 @@
 #!/bin/sh
 
-# calamares-install-debian, with Calamares reading Scirocco's configuration
-# and branding from /usr/share/scirocco-live/calamares first.
+# calamares-install-debian with the Scirocco configuration and branding.
 
-# Stale file left by live-build that breaks partitioning.
+# The stale live-build fstab breaks partitioning.
 sudo mv /etc/fstab /etc/fstab.orig.calamares
 
 xhost +si:localuser:root

@@ -2,7 +2,7 @@
 
 . /usr/lib/live/config.sh
 
-# Live autologin. Runs at live boot, so the installed system never gets it.
+# Live autologin, set at live boot only.
 
 Cmdline ()
 {

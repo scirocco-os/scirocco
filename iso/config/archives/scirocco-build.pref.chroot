@@ -4,7 +4,7 @@ Package: gdm3 gnome-shell budgie-desktop systemsettings fuzzel
 Pin: release *
 Pin-Priority: -1
 
-# The scirocco-* packages built for this ISO win over newer ones on OBS.
+# Locally built scirocco-* win over OBS.
 Package: scirocco-*
 Pin: release o=config/packages.chroot
 Pin-Priority: 1001

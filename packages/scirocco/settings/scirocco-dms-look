@@ -1,7 +1,7 @@
 #!/bin/sh
 # Usage: scirocco-dms-look CONFIG_HOME STATE_HOME
-# Seeds the Scirocco look for Dux Shell. Files in /etc/scirocco/dms replace
-# the packaged ones, so the first-login look can change without a rebuild.
+# Seeds the Scirocco look for Dux Shell. /etc/scirocco/dms overrides the
+# packaged files.
 set -eu
 
 config_dir="$1/dms"
@@ -24,8 +24,7 @@ cp --update=none "$(source_of session.json)" "$state_dir/"
 # Dux skips its welcome when settings.json exists: scirocco-dms-welcome opens it.
 touch "$flag_dir/dms-welcome"
 
-# For the same reason Dux would show its release notes: mark them as seen, as it
-# does itself on a first launch.
+# It would also show its release notes: mark them seen.
 release_line="$(dms version | sed -n 's/^dms v\([0-9]*\.[0-9]*\).*/\1/p')"
 if [ -n "$release_line" ]; then
 	echo "$release_line" > "$config_dir/.changelog-$release_line"

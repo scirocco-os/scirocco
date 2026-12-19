@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 #
-# Builds the ISO in a privileged container, on a copy of this directory, with
-# the scirocco-* packages from packages/out/: only the ISO comes back, in
-# iso/out/.
+# Builds the ISO in a privileged container from packages/out/ into iso/out/.
 #
 # CONTAINER_ENGINE  docker (default) or podman
 # BUILDER_IMAGE     default debian:trixie

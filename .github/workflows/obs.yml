@@ -25,8 +25,7 @@ jobs:
           apt-get update
           apt-get install --yes --no-install-recommends build-essential ca-certificates debhelper git osc
 
-      # Release tags go to the project installed systems update from, everything
-      # else to :dev with its own version, as debian/changelog changes only for releases.
+      # Release tags go to the main project, other pushes to :dev with a +ci version.
       - name: Choose the OBS project
         working-directory: packages/scirocco
         run: |

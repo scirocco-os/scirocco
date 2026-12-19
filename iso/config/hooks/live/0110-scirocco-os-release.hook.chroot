@@ -2,6 +2,5 @@
 
 set -e
 
-# live-build replaces this base-files symlink with a static copy of Debian's
-# os-release, which the installed system would keep.
+# live-build replaces this base-files symlink with a static copy.
 ln -sf ../usr/lib/os-release /etc/os-release

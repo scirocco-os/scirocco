@@ -2,8 +2,8 @@
 
 set -e
 
-# Marks what scirocco-* pulled in as manually installed, so that removing
-# them leaves a working Debian with Niri and Dux Shell.
+# Marks what scirocco-* pulled in as manual, so removing them keeps Niri and
+# Dux Shell.
 packages="$(
 	dpkg-query --show --showformat '${Depends}, ${Recommends}, ' \
 		scirocco-desktop scirocco-base scirocco-firmware scirocco-settings \

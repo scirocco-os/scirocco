@@ -10,7 +10,7 @@ packages:
 iso: packages
 	./iso/build.sh
 
-# Builds the ISO only when missing: use "make iso" to rebuild it.
+# Only when missing: "make iso" rebuilds.
 $(ISO):
 	$(MAKE) iso
 

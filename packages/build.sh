@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 #
-# Builds the scirocco source package and its .deb files in a container, into
-# packages/out/.
+# Builds the scirocco packages in a container into packages/out/.
 #
 # CONTAINER_ENGINE  docker (default) or podman
 # BUILDER_IMAGE     default debian:trixie
