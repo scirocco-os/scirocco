@@ -3,6 +3,7 @@ name: OBS
 on:
   push:
     branches: [main]
+    tags: ['v*']
     paths:
       - packages/scirocco/**
   workflow_dispatch:
@@ -10,7 +11,6 @@ on:
 concurrency: obs
 
 env:
-  OBS_PROJECT: home:kasui92:scirocco
   OBS_PACKAGE: scirocco
 
 jobs:
@@ -25,11 +25,28 @@ jobs:
           apt-get update
           apt-get install --yes --no-install-recommends build-essential ca-certificates debhelper git osc
 
-      # Every upload needs a new version: debian/changelog changes only for releases.
+      # Release tags go to the project installed systems update from, everything
+      # else to :dev with its own version, as debian/changelog changes only for releases.
+      - name: Choose the OBS project
+        working-directory: packages/scirocco
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = tag ]; then
+            # Git tags cannot hold "~": v13.0-alpha1 stands for 13.0~alpha1.
+            version="$(dpkg-parsechangelog --show-field Version)"
+            expected_tag="v$(echo "${version}" | tr '~' '-')"
+            if [ "${GITHUB_REF_NAME}" != "${expected_tag}" ]; then
+              echo "Tag ${GITHUB_REF_NAME} does not match debian/changelog (${expected_tag})." >&2
+              exit 1
+            fi
+            echo "OBS_PROJECT=home:kasui92:scirocco" >> "${GITHUB_ENV}"
+          else
+            sed -i "1s/(\([^)]*\))/(\1+ci${GITHUB_RUN_NUMBER})/" debian/changelog
+            echo "OBS_PROJECT=home:kasui92:scirocco:dev" >> "${GITHUB_ENV}"
+          fi
+
       - name: Build the source package
         working-directory: packages/scirocco
         run: |
-          sed -i "1s/(\([^)]*\))/(\1+ci${GITHUB_RUN_NUMBER})/" debian/changelog
           dpkg-buildpackage --build=source --no-check-builddeps --unsigned-source --unsigned-changes
 
       - name: Configure osc
