@@ -23,7 +23,7 @@ jobs:
       - name: Install tools
         run: |
           apt-get update
-          apt-get install --yes --no-install-recommends build-essential ca-certificates debhelper osc
+          apt-get install --yes --no-install-recommends build-essential ca-certificates debhelper git osc
 
       - name: Build the source package
         working-directory: packages/scirocco
