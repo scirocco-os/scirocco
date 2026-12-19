@@ -3,7 +3,7 @@ Description=Dux Shell starter configuration for niri
 Documentation=https://duxlabs.dev/docs/dms/cli-setup
 # Before niri writes its own default config.kdl.
 Before=niri.service
-ConditionPathExists=!%h/.config/niri/config.kdl
+ConditionPathExists=!%E/niri/config.kdl
 
 [Service]
 Type=oneshot
