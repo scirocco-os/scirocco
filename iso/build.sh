@@ -40,6 +40,11 @@ cd /work
 mkdir -p config/packages.chroot
 cp /packages/scirocco-*.deb config/packages.chroot/
 
+# The live boot menu uses the GRUB theme of scirocco-branding.
+dpkg-deb --extract /packages/scirocco-branding_*.deb /tmp/branding
+mkdir -p config/bootloaders/grub-pc/live-theme
+cp /tmp/branding/usr/share/grub/themes/scirocco/* config/bootloaders/grub-pc/live-theme/
+
 ln -s /cache cache
 lb config
 lb build
