@@ -18,16 +18,19 @@ jobs:
     runs-on: ubuntu-latest
     container: debian:trixie
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install tools
         run: |
           apt-get update
           apt-get install --yes --no-install-recommends build-essential ca-certificates debhelper git osc
 
+      # Every upload needs a new version: debian/changelog changes only for releases.
       - name: Build the source package
         working-directory: packages/scirocco
-        run: dpkg-buildpackage --build=source --no-check-builddeps --unsigned-source --unsigned-changes
+        run: |
+          sed -i "1s/(\([^)]*\))/(\1+ci${GITHUB_RUN_NUMBER})/" debian/changelog
+          dpkg-buildpackage --build=source --no-check-builddeps --unsigned-source --unsigned-changes
 
       - name: Configure osc
         env:
@@ -51,7 +54,7 @@ jobs:
 
           dsc="$(basename packages/scirocco_*.dsc)"
           if [ -e "obs/${dsc}" ]; then
-            echo "${dsc} is already on OBS: add a debian/changelog entry." >&2
+            echo "${dsc} is already on OBS." >&2
             exit 1
           fi
 
