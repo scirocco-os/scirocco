@@ -34,6 +34,7 @@ Recommends:
  dux-icons,
  dux-calendar,
  dux-gop,
+ qt6-image-formats-plugins,
  nautilus,
  alacritty,
  firefox-esr,
