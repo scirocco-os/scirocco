@@ -5,8 +5,9 @@ Before=niri.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/install -D --mode=644 /usr/share/scirocco-settings/dms/settings.json %E/dms/settings.json
-ExecStart=/bin/sh -c 'test -e "$1" || /usr/bin/install -D --mode=644 /usr/share/scirocco-settings/dms/session.json "$1"' sh %S/dms/session.json
+ExecStart=/usr/bin/mkdir -p %E/dms %S/dms
+ExecStart=/usr/bin/cp /usr/share/scirocco-settings/dms/settings.json %E/dms/
+ExecStart=/usr/bin/cp --update=none /usr/share/scirocco-settings/dms/session.json %S/dms/
 
 [Install]
 WantedBy=niri.service
