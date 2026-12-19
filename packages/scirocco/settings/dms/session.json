@@ -2,5 +2,9 @@
   "perModeWallpaper": true,
   "wallpaperPath": "/usr/share/backgrounds/scirocco/scirocco-torre-pali-dark.png",
   "wallpaperPathDark": "/usr/share/backgrounds/scirocco/scirocco-torre-pali-dark.png",
-  "wallpaperPathLight": "/usr/share/backgrounds/scirocco/scirocco-torre-pali-dawn.png"
+  "wallpaperPathLight": "/usr/share/backgrounds/scirocco/scirocco-torre-pali-dawn.png",
+  "hiddenApps": [
+    "vim",
+    "qt6ct"
+  ]
 }
