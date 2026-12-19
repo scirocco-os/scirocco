@@ -24,11 +24,12 @@ set -euo pipefail
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install --yes --no-install-recommends build-essential debhelper lintian
+apt-get install --yes --no-install-recommends build-essential lintian
 
 mkdir -p /work
 cp -a /src/scirocco /work/
 cd /work/scirocco
+apt-get build-dep --yes --no-install-recommends ./
 
 dpkg-buildpackage --unsigned-source --unsigned-changes
 lintian ../*.changes

@@ -6,6 +6,7 @@ VERSION_CODENAME=trixie
 ID=debian
 VARIANT="Scirocco"
 VARIANT_ID=scirocco
+LOGO=scirocco-logo
 HOME_URL="https://sciroccoos.org/"
 SUPPORT_URL="https://github.com/scirocco-os/scirocco"
 BUG_REPORT_URL="https://github.com/scirocco-os/scirocco/issues"

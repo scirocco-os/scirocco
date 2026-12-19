@@ -27,7 +27,7 @@ jobs:
 
       - name: Build the source package
         working-directory: packages/scirocco
-        run: dpkg-buildpackage --build=source --unsigned-source --unsigned-changes
+        run: dpkg-buildpackage --build=source --no-check-builddeps --unsigned-source --unsigned-changes
 
       - name: Configure osc
         env:

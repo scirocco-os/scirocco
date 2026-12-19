@@ -1,0 +1,53 @@
+title-text: ""
+desktop-color: "#191724"
+terminal-font: "Noto Sans Regular 18"
+terminal-left: "10%"
+terminal-top: "10%"
+terminal-width: "80%"
+terminal-height: "80%"
+terminal-border: "0"
+
++ image {
+	left = 50%-48
+	top = 50%-200
+	file = "logo.png"
+}
+
++ boot_menu {
+	left = 50%-120
+	top = 50%-40
+	width = 400
+	height = 220
+	item_font = "Noto Sans Regular 18"
+	item_color = "#908caa"
+	selected_item_font = "Noto Sans Regular 18"
+	selected_item_color = "#f6c177"
+	item_height = 34
+	item_padding = 0
+	item_spacing = 4
+	icon_width = 0
+	icon_height = 0
+	item_icon_space = 0
+	scrollbar = false
+}
+
++ label {
+	id = "__timeout__"
+	left = 0
+	top = 100%-90
+	width = 100%
+	align = "center"
+	font = "Noto Sans Regular 14"
+	color = "#908caa"
+	text = "Booting in %d seconds"
+}
+
++ label {
+	left = 0
+	top = 100%-50
+	width = 100%
+	align = "center"
+	font = "Noto Sans Regular 14"
+	color = "#6e6a86"
+	text = "@KEYMAP_SHORT@"
+}

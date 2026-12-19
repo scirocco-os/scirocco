@@ -5,6 +5,10 @@ Source: https://github.com/scirocco-os/scirocco
 Files: *
 Copyright: 2026 Luca Pattocchio
 License: Expat
+Comment: The Plymouth theme of scirocco-branding includes the password and
+ keyboard prompt images of the spinner theme, copied at build time from
+ plymouth-themes: Copyright 2006-2008 Red Hat, Inc., License GPL-2+, see
+ /usr/share/common-licenses/GPL-2.
 
 License: Expat
  Copyright (c) 2026 Luca Pattocchio
@@ -26,3 +30,4 @@ License: Expat
  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  SOFTWARE.
+

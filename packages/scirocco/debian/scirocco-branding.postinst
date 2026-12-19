@@ -1,0 +1,18 @@
+#!/bin/sh
+
+set -e
+
+if [ "$1" = configure ]; then
+	# Only on first install, to keep a theme chosen later.
+	if [ -z "$2" ] && command -v plymouth-set-default-theme > /dev/null; then
+		plymouth-set-default-theme scirocco
+		if command -v update-initramfs > /dev/null; then
+			update-initramfs -u
+		fi
+	fi
+	if command -v update-grub > /dev/null && [ -e /boot/grub/grub.cfg ]; then
+		update-grub
+	fi
+fi
+
+#DEBHELPER#

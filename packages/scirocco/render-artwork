@@ -1,0 +1,37 @@
+#!/bin/sh
+
+# Renders the PNG and GRUB font artwork from the SVG sources into build/.
+
+set -e
+
+out=build
+logo=branding/scirocco-logo.svg
+noto=/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf
+spinner=/usr/share/plymouth/themes/spinner
+
+rm -rf "${out}"
+mkdir -p "${out}/grub" "${out}/plymouth" "${out}/wallpapers" "${out}/calamares"
+
+rsvg-convert --width 96 --output "${out}/grub/logo.png" "${logo}"
+for size in 14 18; do
+	grub-mkfont --size "${size}" --output "${out}/grub/noto-sans-regular-${size}.pf2" "${noto}"
+done
+
+rsvg-convert --width 128 --output "${out}/plymouth/watermark.png" "${logo}"
+for frame in $(seq 1 30); do
+	angle=$(( (frame - 1) * 12 ))
+	sed "s/@ANGLE@/${angle}/" branding/plymouth/throbber.svg \
+		| rsvg-convert --output "$(printf '%s/plymouth/throbber-%04d.png' "${out}" "${frame}")"
+done
+# Password and keyboard prompts of the two-step plugin.
+for image in bullet capslock entry keyboard keymap-render lock; do
+	cp "${spinner}/${image}.png" "${out}/plymouth/"
+done
+
+for wallpaper in branding/wallpapers/*.svg; do
+	name="$(basename "${wallpaper}" .svg)"
+	rsvg-convert --width 3840 --height 2160 --output "${out}/wallpapers/${name}.png" "${wallpaper}"
+done
+
+rsvg-convert --width 128 --output "${out}/calamares/scirocco-logo.png" "${logo}"
+rsvg-convert --width 256 --output "${out}/calamares/welcome.png" "${logo}"

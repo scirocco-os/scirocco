@@ -5,5 +5,12 @@ include /usr/share/dpkg/pkg-info.mk
 %:
 	dh $@
 
+override_dh_auto_build:
+	./render-artwork
+
+override_dh_auto_clean:
+	rm -rf build
+
 execute_after_dh_install:
-	sed -i 's/@VERSION@/$(DEB_VERSION_UPSTREAM)/' debian/scirocco-branding/usr/lib/os-release
+	sed -i 's/@VERSION@/$(DEB_VERSION_UPSTREAM)/' \
+		debian/scirocco-branding/usr/lib/os-release

@@ -1,1 +1,8 @@
 branding/os-release usr/lib/
+branding/scirocco-logo.svg usr/share/icons/hicolor/scalable/apps/
+branding/grub/theme.txt usr/share/grub/themes/scirocco/
+build/grub/* usr/share/grub/themes/scirocco/
+branding/grub/scirocco.cfg etc/default/grub.d/
+branding/plymouth/scirocco.plymouth usr/share/plymouth/themes/scirocco/
+build/plymouth/* usr/share/plymouth/themes/scirocco/
+build/wallpapers/* usr/share/backgrounds/scirocco/
