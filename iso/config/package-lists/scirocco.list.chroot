@@ -1,1 +1,4 @@
 scirocco-desktop
+# Listed here too: apt then uses it for the x-terminal-emulator Recommends
+# instead of installing another terminal.
+alacritty
