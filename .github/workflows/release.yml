@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # Git tags cannot hold "~": v13.0-alpha1 stands for 13.0~alpha1.
+      - name: Check the tag against debian/changelog
+        run: |
+          version="$(sed -n '1s/^[^(]*(\([^)]*\)).*/\1/p' packages/scirocco/debian/changelog)"
+          expected_tag="v$(echo "${version}" | tr '~' '-')"
+          if [ "${GITHUB_REF_NAME}" != "${expected_tag}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match debian/changelog (${expected_tag})." >&2
+            exit 1
+          fi
+
+      # live-build needs more room than the runner leaves free.
+      - name: Free disk space
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache
+
+      - name: Build the packages
+        run: ./packages/build.sh
+
+      - name: Build the ISO
+        run: ./iso/build.sh
+
+      - name: Name the ISO and write its checksum
+        run: |
+          iso="scirocco-${GITHUB_REF_NAME#v}-amd64.iso"
+          mkdir release
+          mv iso/out/scirocco-amd64.hybrid.iso "release/${iso}"
+          cd release
+          sha256sum "${iso}" > SHA256SUMS
+
+      # A draft: the release notes are written and the release published by hand.
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease_flag=()
+          if [[ "${GITHUB_REF_NAME}" == *-* ]]; then
+            prerelease_flag=(--prerelease)
+          fi
+
+          gh release create "${GITHUB_REF_NAME}" release/* \
+            --draft "${prerelease_flag[@]}" \
+            --title "Scirocco ${GITHUB_REF_NAME#v}" \
+            --notes ""
