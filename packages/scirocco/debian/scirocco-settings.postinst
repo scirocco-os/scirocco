@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+# Scirocco look for the Dux greeter until a user syncs theirs.
+if [ "$1" = configure ] && [ -d /var/cache/dms-greeter ]; then
+	for file in settings.json session.json; do
+		if [ ! -e "/var/cache/dms-greeter/$file" ]; then
+			install --owner=greeter --group=greeter --mode=644 \
+				"/usr/share/scirocco-settings/greeter/$file" /var/cache/dms-greeter/
+		fi
+	done
+fi
+
+#DEBHELPER#

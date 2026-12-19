@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+# Drops the greeter seed unless a user has synced over it.
+if [ "$1" = remove ]; then
+	for file in settings.json session.json; do
+		if cmp -s "/usr/share/scirocco-settings/greeter/$file" "/var/cache/dms-greeter/$file"; then
+			rm -f "/var/cache/dms-greeter/$file"
+		fi
+	done
+fi
+
+#DEBHELPER#

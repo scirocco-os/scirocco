@@ -1,0 +1,12 @@
+[Unit]
+Description=Scirocco look for Dux Shell
+ConditionPathExists=!%E/dms/settings.json
+Before=niri.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/install -D --mode=644 /usr/share/scirocco-settings/dms/settings.json %E/dms/settings.json
+ExecStart=/bin/sh -c 'test -e "$1" || /usr/bin/install -D --mode=644 /usr/share/scirocco-settings/dms/session.json "$1"' sh %S/dms/session.json
+
+[Install]
+WantedBy=niri.service
