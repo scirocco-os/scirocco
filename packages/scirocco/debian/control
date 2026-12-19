@@ -38,6 +38,8 @@ Recommends:
  alacritty,
  firefox-esr,
  papers,
+ loupe,
+ celluloid,
  pipewire-audio,
  wireplumber,
  alsa-utils,
@@ -45,6 +47,7 @@ Recommends:
  bluez,
  cups,
  cups-filters,
+ cups-pk-helper,
  printer-driver-gutenprint,
  avahi-daemon,
  libnss-mdns,
@@ -85,9 +88,10 @@ Recommends:
  exfatprogs,
  btrfs-progs,
  systemd-zram-generator,
+ systemd-timesyncd,
 Description: Scirocco base system tools
- Recommends the command line tools, file system support and zram swap of a
- Scirocco system.
+ Recommends the command line tools, file system support, zram swap and clock
+ synchronization of a Scirocco system.
 
 Package: scirocco-firmware
 Section: metapackages
