@@ -1,9 +1,9 @@
 # Scirocco
 
-> Debian stable, Niri and Dux Shell. Nothing else.
+> A modern desktop on solid ground.
 
 Scirocco is a Debian 13 (Trixie) stable spin that boots into the
-[Niri](https://github.com/YaLTeR/niri) compositor with
+[Niri](https://niri-wm.github.io/niri/) compositor with
 [Dux Shell](https://github.com/duxlabs-dev/dux-shell): a working base to start
 from, using only Debian and Dux Labs packages, with their defaults untouched.
 
@@ -32,7 +32,7 @@ The live session logs in as `scirocco` (password `live`).
 ## Credits
 
 - [Debian](https://www.debian.org), the base of everything.
-- [Niri](https://github.com/YaLTeR/niri), by Ivan Molodetskikh and contributors.
+- [Niri](https://niri-wm.github.io/niri/), by [Ivan Molodetskikh](https://github.com/YaLTeR) and contributors.
 - [Dux Labs](https://duxlabs.dev), for Dux Shell, Dux Greeter, Dux Edit and
   their Debian packages.
 - [TileOS](https://gitlab.com/tile-os/iso-builder), whose live-build setup
