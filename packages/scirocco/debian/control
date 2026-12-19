@@ -116,7 +116,8 @@ Depends:
 Description: Scirocco defaults for Niri, Dux Shell and Dux Greeter
  Writes the Dux Shell starter configuration for Niri at the first login of
  each user, through "dms setup", and the Scirocco theme, wallpaper and
- launcher logo for users without Dux Shell settings. The Dux Greeter uses the
+ launcher logo for users without Dux Shell settings. Makes Firefox the default
+ browser in the Niri session. The Dux Greeter uses the
  same look until a user syncs theirs. Every setting stays the user's to
  change.
 
