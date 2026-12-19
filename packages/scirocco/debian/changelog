@@ -1,5 +1,11 @@
 scirocco (13.0~alpha1) trixie; urgency=medium
 
-  * Initial release.
+  * Initial release: Debian 13 with Niri, Dux Shell and Dux Greeter.
+  * Scirocco look at first login: Rosé Pine theme, Torre Pali wallpapers and
+    the sail logo on the launcher, for Dux Shell and Dux Greeter.
+  * Calamares installer with Btrfs and optional LUKS encryption.
+  * GRUB and Plymouth themes, with Secure Boot.
+  * Update notifications at login and Scirocco updates from the openSUSE
+    Build Service.
 
  -- Luca Pattocchio <info@lucapattocchio.dev>  Sat, 19 Dec 2026 12:00:00 +0100
