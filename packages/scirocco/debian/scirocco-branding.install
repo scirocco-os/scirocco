@@ -6,3 +6,4 @@ branding/grub/scirocco.cfg etc/default/grub.d/
 branding/plymouth/scirocco.plymouth usr/share/plymouth/themes/scirocco/
 build/plymouth/* usr/share/plymouth/themes/scirocco/
 build/wallpapers/* usr/share/backgrounds/scirocco/
+branding/dms/theme.json usr/share/scirocco/dms/
