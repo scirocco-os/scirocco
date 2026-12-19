@@ -19,10 +19,11 @@ Early work. There is no release yet.
 Requires Docker or Podman. QEMU and OVMF are needed only to boot the image.
 
 ```sh
-make iso                          # build iso/out/scirocco-amd64.hybrid.iso
+make packages                     # build the scirocco-* packages into packages/out
+make iso                          # build them and iso/out/scirocco-amd64.hybrid.iso
 make iso CONTAINER_ENGINE=podman  # Podman, run as root
 make run                          # boot it in QEMU with UEFI
-make clean                        # remove iso/out
+make clean                        # remove packages/out and iso/out
 ```
 
 Niri needs a 3D-capable GPU: `make run` uses `virtio-vga-gl`.

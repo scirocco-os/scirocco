@@ -1,0 +1,20 @@
+#!/bin/sh
+
+set -e
+
+# Marks what scirocco-* pulled in as manually installed, so that removing
+# them leaves a working Debian with Niri and Dux Shell.
+packages="$(
+	dpkg-query --show --showformat '${Depends}, ${Recommends}, ' \
+		scirocco-desktop scirocco-base scirocco-firmware scirocco-settings \
+		| tr ',' '\n' \
+		| sed -e 's/[(|].*//' -e 's/ //g' \
+		| grep -v -e '^$' -e '^scirocco-' \
+		| sort -u
+)"
+
+for package in ${packages}; do
+	if dpkg-query --show --showformat '${db:Status-Status}' "${package}" 2>/dev/null | grep -q '^installed$'; then
+		apt-mark manual "${package}" > /dev/null
+	fi
+done

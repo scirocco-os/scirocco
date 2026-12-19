@@ -2,12 +2,15 @@ ISO := iso/out/scirocco-amd64.hybrid.iso
 OVMF_CODE ?= /usr/share/OVMF/OVMF_CODE_4M.fd
 OVMF_VARS ?= /usr/share/OVMF/OVMF_VARS_4M.fd
 
-.PHONY: iso run clean
+.PHONY: packages iso run clean
 
-iso:
+packages:
+	./packages/build.sh
+
+iso: packages
 	./iso/build.sh
 
-$(ISO):
+$(ISO): packages
 	./iso/build.sh
 
 run: $(ISO)
@@ -19,4 +22,4 @@ run: $(ISO)
 		-cdrom $(ISO)
 
 clean:
-	rm -rf iso/out
+	rm -rf packages/out iso/out
