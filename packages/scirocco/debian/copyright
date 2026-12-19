@@ -11,6 +11,7 @@ Comment: The Plymouth theme of scirocco-branding includes the password and
  /usr/share/common-licenses/GPL-2.
 
 Files: live/calamares/settings.conf
+       live/calamares/modules/partition.conf
        live/calamares/modules/bootloader.conf
        live/calamares/modules/mount.conf
 Copyright: 2016-2024 Jonathan Carter <jcc@debian.org>
