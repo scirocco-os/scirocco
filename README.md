@@ -5,7 +5,8 @@
 Scirocco is a Debian 13 (Trixie) stable spin that boots into the
 [Niri](https://niri-wm.github.io/niri/) compositor with
 [Dux Shell](https://github.com/duxlabs-dev/dux-shell): a working base to start
-from, using only Debian and Dux Labs packages, with their defaults untouched.
+from, using only Debian and Dux Labs packages, with their code untouched and
+the Scirocco look on top.
 
 Scirocco is an **unofficial** project. It is not affiliated with, or endorsed
 by, the Debian Project, the Niri developers or Dux Labs.
