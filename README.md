@@ -1,6 +1,15 @@
-# Scirocco
+<p align="center">
+  <img src="packages/scirocco/branding/scirocco-logo.svg" alt="" width="96">
+</p>
 
-> A modern desktop on solid ground.
+<h1 align="center">Scirocco</h1>
+
+<p align="center">A modern desktop on solid ground.</p>
+
+> [!WARNING]
+> Scirocco is in alpha. Until the final release it is not ready for production
+> use: expect bugs and changes that may need a reinstall. Previews are on the
+> [releases page](https://github.com/scirocco-os/scirocco/releases).
 
 Scirocco is a Debian 13 (Trixie) stable spin that boots into the
 [Niri](https://niri-wm.github.io/niri/) compositor with
@@ -10,11 +19,6 @@ the Scirocco look on top.
 
 Scirocco is an **unofficial** project. It is not affiliated with, or endorsed
 by, the Debian Project, the Niri developers or Dux Labs.
-
-## Status
-
-Alpha. The first preview, 13.0 Alpha 1, is on the
-[releases page](https://github.com/scirocco-os/scirocco/releases).
 
 ## Building the ISO
 
@@ -33,12 +37,24 @@ The live session logs in as `scirocco` (password `live`).
 
 ## Credits
 
-- [Debian](https://www.debian.org), the base of everything.
-- [Niri](https://niri-wm.github.io/niri/), by [Ivan Molodetskikh](https://github.com/YaLTeR) and contributors.
-- [Dux Labs](https://duxlabs.dev), for Dux Shell, Dux Greeter, Dux Edit and
-  their Debian packages.
+Scirocco is built on the work of these projects, and we are grateful to each
+of them:
+
+- [Debian](https://www.debian.org), the base of everything, with
+  [live-build](https://salsa.debian.org/live-team/live-build) for the ISO.
+- [Niri](https://niri-wm.github.io/niri/), by
+  [Ivan Molodetskikh (YaLTeR)](https://github.com/YaLTeR) and contributors.
+- [Dux Labs](https://duxlabs.dev), for Dux Shell, Dux Greeter, Dux Edit,
+  Dux Calendar and their Debian packages.
+- [Calamares](https://calamares.io), the installer.
+- [openSUSE Build Service](https://build.opensuse.org), which builds and hosts
+  the Scirocco packages.
+- [Rosé Pine](https://rosepinetheme.com), the palette behind the Scirocco
+  look.
 - [TileOS](https://gitlab.com/tile-os/iso-builder), whose live-build setup
   served as a structural reference.
+
+Their names, logos and software belong to their respective owners.
 
 ## Use of AI
 
