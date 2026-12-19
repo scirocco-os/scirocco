@@ -83,6 +83,7 @@ Recommends:
  ntfs-3g,
  dosfstools,
  exfatprogs,
+ btrfs-progs,
  systemd-zram-generator,
 Description: Scirocco base system tools
  Recommends the command line tools, file system support and zram swap of a
@@ -133,9 +134,12 @@ Depends:
  live-config-systemd,
  calamares,
  calamares-settings-debian,
+ qml6-module-qtquick,
+ sudo,
+ x11-xserver-utils,
  ${misc:Depends},
 Recommends:
  spice-vdagent,
 Description: Scirocco live session
- Live system and installer of the Scirocco ISO, with autologin into Niri.
- Removed by the installer.
+ Live system and installer of the Scirocco ISO, with autologin into Niri and
+ the Scirocco settings and branding for Calamares. Removed by the installer.

@@ -1,0 +1,32 @@
+---
+componentName: scirocco
+welcomeStyleCalamares: true
+welcomeExpandingLogo: false
+windowExpanding: normal
+windowSize: 800px,580px
+windowPlacement: center
+strings:
+    productName: Scirocco
+    shortProductName: Scirocco
+    version: @VERSION@
+    shortVersion: 13
+    versionedName: Scirocco @VERSION@
+    shortVersionedName: Scirocco 13
+    bootloaderEntryName: Scirocco
+    productUrl: https://sciroccoos.org
+    supportUrl: https://github.com/scirocco-os/scirocco
+    knownIssuesUrl: https://github.com/scirocco-os/scirocco/issues
+    releaseNotesUrl: https://github.com/scirocco-os/scirocco/releases
+sidebar: widget
+navigation: widget
+images:
+    productLogo: "scirocco-logo.png"
+    productIcon: "scirocco-logo.png"
+    productWelcome: "welcome.png"
+slideshow: "show.qml"
+slideshowAPI: 2
+style:
+    SidebarBackground: "#191724"
+    SidebarText: "#e0def4"
+    SidebarTextCurrent: "#191724"
+    SidebarBackgroundCurrent: "#f6c177"

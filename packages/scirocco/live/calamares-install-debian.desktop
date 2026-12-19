@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Install Scirocco
+GenericName=System Installer
+Comment=Install Scirocco on this computer
+Exec=/usr/libexec/scirocco-live/install-scirocco
+Icon=scirocco-logo
+Terminal=false
+Categories=Qt;System;
+Keywords=calamares;system;install;installer;
+StartupWMClass=calamares
+StartupNotify=true

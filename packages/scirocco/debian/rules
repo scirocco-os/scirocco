@@ -13,4 +13,5 @@ override_dh_auto_clean:
 
 execute_after_dh_install:
 	sed -i 's/@VERSION@/$(DEB_VERSION_UPSTREAM)/' \
-		debian/scirocco-branding/usr/lib/os-release
+		debian/scirocco-branding/usr/lib/os-release \
+		debian/scirocco-live/usr/share/scirocco-live/calamares/branding/scirocco/branding.desc

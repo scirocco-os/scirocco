@@ -1,0 +1,11 @@
+#!/bin/sh
+
+set -e
+
+# Replaces the "Install Debian" launcher.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+	dpkg-divert --package scirocco-live --add --rename \
+		/usr/share/applications/calamares-install-debian.desktop
+fi
+
+#DEBHELPER#

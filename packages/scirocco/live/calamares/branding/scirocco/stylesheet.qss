@@ -1,0 +1,13 @@
+/* The Dux greeter has its own autologin setting: Calamares cannot configure it. */
+QCheckBox#checkBoxDoAutoLogin {
+    max-height: 0px;
+    min-height: 0px;
+    margin: 0px;
+    padding: 0px;
+    color: transparent;
+}
+
+QCheckBox#checkBoxDoAutoLogin::indicator {
+    width: 0px;
+    height: 0px;
+}
