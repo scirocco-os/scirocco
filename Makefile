@@ -10,8 +10,9 @@ packages:
 iso: packages
 	./iso/build.sh
 
-$(ISO): packages
-	./iso/build.sh
+# Builds the ISO only when missing: use "make iso" to rebuild it.
+$(ISO):
+	$(MAKE) iso
 
 run: $(ISO)
 	cp $(OVMF_VARS) iso/out/ovmf-vars.fd
