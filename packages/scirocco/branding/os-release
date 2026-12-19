@@ -1,0 +1,11 @@
+PRETTY_NAME="Scirocco @VERSION@"
+NAME="Scirocco"
+VERSION_ID="13"
+VERSION="@VERSION@ (trixie)"
+VERSION_CODENAME=trixie
+ID=debian
+VARIANT="Scirocco"
+VARIANT_ID=scirocco
+HOME_URL="https://sciroccoos.org/"
+SUPPORT_URL="https://github.com/scirocco-os/scirocco"
+BUG_REPORT_URL="https://github.com/scirocco-os/scirocco/issues"

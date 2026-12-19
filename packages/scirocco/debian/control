@@ -1,0 +1,130 @@
+Source: scirocco
+Section: misc
+Priority: optional
+Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://sciroccoos.org
+Vcs-Browser: https://github.com/scirocco-os/scirocco
+Vcs-Git: https://github.com/scirocco-os/scirocco.git
+Rules-Requires-Root: no
+
+# xwayland: xwayland-satellite runs it without depending on it.
+# fonts-noto-* instead of fonts-noto, which recommends CJK and extra fonts.
+Package: scirocco-desktop
+Section: metapackages
+Architecture: all
+Depends:
+ niri,
+ dms,
+ dux-greeter,
+ ${misc:Depends},
+Recommends:
+ scirocco-base,
+ scirocco-firmware,
+ scirocco-settings,
+ scirocco-branding,
+ xwayland,
+ dux-edit,
+ dux-icons,
+ dux-calendar,
+ dux-gop,
+ nautilus,
+ alacritty,
+ firefox-esr,
+ papers,
+ pipewire-audio,
+ wireplumber,
+ alsa-utils,
+ network-manager,
+ bluez,
+ cups,
+ cups-filters,
+ printer-driver-gutenprint,
+ avahi-daemon,
+ libnss-mdns,
+ gvfs-backends,
+ gvfs-fuse,
+ upower,
+ power-profiles-daemon,
+ gnome-keyring,
+ libpam-gnome-keyring,
+ fonts-noto-core,
+ fonts-noto-mono,
+ fonts-noto-color-emoji,
+Description: Scirocco desktop with Niri and Dux Shell
+ Installs the Niri compositor with Dux Shell and Dux Greeter, and recommends
+ what a desktop needs without a terminal: audio, network, Bluetooth,
+ printing, fonts and the default applications.
+
+Package: scirocco-base
+Section: metapackages
+Architecture: all
+Depends:
+ ${misc:Depends},
+Recommends:
+ sudo,
+ bash-completion,
+ curl,
+ unzip,
+ nano,
+ man-db,
+ openssh-client,
+ xdg-user-dirs,
+ xdg-utils,
+ udisks2,
+ ntfs-3g,
+ dosfstools,
+ exfatprogs,
+ systemd-zram-generator,
+Description: Scirocco base system tools
+ Recommends the command line tools, file system support and zram swap of a
+ Scirocco system.
+
+Package: scirocco-firmware
+Section: metapackages
+Architecture: all
+Depends:
+ ${misc:Depends},
+Recommends:
+ firmware-linux,
+ firmware-iwlwifi,
+ firmware-realtek,
+ firmware-atheros,
+ firmware-intel-sound,
+ bluez-firmware,
+Description: Scirocco hardware firmware
+ Recommends the firmware for common graphics, Wi-Fi, Bluetooth and sound
+ hardware.
+
+Package: scirocco-settings
+Architecture: all
+Depends:
+ niri,
+ dms,
+ ${misc:Depends},
+Description: Scirocco defaults for Niri and Dux Shell
+ Writes the Dux Shell starter configuration for Niri at the first login of
+ each user, through "dms setup". The configuration then belongs to the user.
+
+Package: scirocco-branding
+Architecture: all
+Depends:
+ ${misc:Depends},
+Description: Scirocco system identity
+ Identifies the system as Scirocco in os-release, keeping ID=debian.
+
+Package: scirocco-live
+Architecture: all
+Depends:
+ live-boot,
+ live-config,
+ live-config-systemd,
+ calamares,
+ calamares-settings-debian,
+ ${misc:Depends},
+Recommends:
+ spice-vdagent,
+Description: Scirocco live session
+ Live system and installer of the Scirocco ISO, with autologin into Niri.
+ Removed by the installer.

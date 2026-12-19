@@ -1,0 +1,13 @@
+#!/bin/sh
+
+set -e
+
+# base-files is Essential: keep os-release in place while diverting it.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+	if [ ! -e /usr/lib/os-release.distrib ]; then
+		cp -p /usr/lib/os-release /usr/lib/os-release.distrib
+	fi
+	dpkg-divert --package scirocco-branding --add --no-rename /usr/lib/os-release
+fi
+
+#DEBHELPER#
