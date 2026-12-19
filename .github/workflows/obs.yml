@@ -1,0 +1,63 @@
+name: OBS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - packages/scirocco/**
+  workflow_dispatch:
+
+concurrency: obs
+
+env:
+  OBS_PROJECT: home:kasui92:scirocco
+  OBS_PACKAGE: scirocco
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends build-essential ca-certificates debhelper osc
+
+      - name: Build the source package
+        working-directory: packages/scirocco
+        run: dpkg-buildpackage --build=source --unsigned-source --unsigned-changes
+
+      - name: Configure osc
+        env:
+          OBS_USERNAME: ${{ secrets.OBS_USERNAME }}
+          OBS_PASSWORD: ${{ secrets.OBS_PASSWORD }}
+        run: |
+          mkdir -p ~/.config/osc
+          umask 077
+          printf '[general]\napiurl = https://api.opensuse.org\n\n[https://api.opensuse.org]\nuser = %s\npass = %s\n' \
+            "${OBS_USERNAME}" "${OBS_PASSWORD}" > ~/.config/osc/oscrc
+
+      - name: Upload to OBS
+        run: |
+          if ! osc meta pkg "${OBS_PROJECT}" "${OBS_PACKAGE}" > /dev/null 2>&1; then
+            printf '<package name="%s" project="%s"><title>%s</title><description/></package>\n' \
+              "${OBS_PACKAGE}" "${OBS_PROJECT}" "${OBS_PACKAGE}" \
+              | osc meta pkg "${OBS_PROJECT}" "${OBS_PACKAGE}" --file -
+          fi
+
+          osc checkout --output-dir obs "${OBS_PROJECT}" "${OBS_PACKAGE}"
+
+          dsc="$(basename packages/scirocco_*.dsc)"
+          if [ -e "obs/${dsc}" ]; then
+            echo "${dsc} is already on OBS: add a debian/changelog entry." >&2
+            exit 1
+          fi
+
+          rm -f obs/*.dsc obs/*.tar.xz
+          cp packages/scirocco_*.dsc packages/scirocco_*.tar.xz obs/
+
+          cd obs
+          osc addremove
+          osc commit --message "${dsc%.dsc} from ${GITHUB_SHA}"
