@@ -1,0 +1,12 @@
+[Unit]
+Description=Dux Shell welcome after the Scirocco look
+ConditionPathExists=%S/scirocco/dms-welcome
+After=dms.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/dms ipc call welcome open
+ExecStart=/usr/bin/rm %S/scirocco/dms-welcome
+
+[Install]
+WantedBy=dms.service
