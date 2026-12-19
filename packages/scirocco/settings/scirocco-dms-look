@@ -1,0 +1,25 @@
+#!/bin/sh
+# Usage: scirocco-dms-look CONFIG_HOME STATE_HOME
+# Seeds the Scirocco look for Dux Shell. Files in /etc/scirocco/dms replace
+# the packaged ones, so the first-login look can change without a rebuild.
+set -eu
+
+config_dir="$1/dms"
+state_dir="$2/dms"
+flag_dir="$2/scirocco"
+
+source_of() {
+	if [ -e "/etc/scirocco/dms/$1" ]; then
+		echo "/etc/scirocco/dms/$1"
+	else
+		echo "/usr/share/scirocco-settings/dms/$1"
+	fi
+}
+
+mkdir -p "$config_dir" "$state_dir" "$flag_dir"
+
+cp "$(source_of settings.json)" "$config_dir/"
+cp --update=none "$(source_of session.json)" "$state_dir/"
+
+# Dux skips its welcome when settings.json exists: scirocco-dms-welcome opens it.
+touch "$flag_dir/dms-welcome"
