@@ -13,7 +13,8 @@ by, the Debian Project, the Niri developers or Dux Labs.
 
 ## Status
 
-Early work. There is no release yet.
+Alpha. The first preview, 13.0 Alpha 1, is on the
+[releases page](https://github.com/scirocco-os/scirocco/releases).
 
 ## Building the ISO
 
