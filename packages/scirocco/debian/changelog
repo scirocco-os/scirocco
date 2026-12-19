@@ -1,3 +1,15 @@
+scirocco (13.0~alpha2) trixie; urgency=medium
+
+  * Firefox opens web links and HTML files, Image Viewer opens images and
+    Celluloid plays audio and video.
+  * Clock synchronization over the network.
+  * Printer management from the Dux Shell settings.
+  * Dux Shell reads WebP and TIFF images.
+  * First login opens only the Dux Shell welcome, and the launcher hides
+    Vim and Qt6 Settings.
+
+ -- Luca Pattocchio <info@lucapattocchio.dev>  Sat, 19 Dec 2026 22:00:00 +0100
+
 scirocco (13.0~alpha1) trixie; urgency=medium
 
   * Initial release: Debian 13 with Niri, Dux Shell and Dux Greeter.
