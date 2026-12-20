@@ -7,7 +7,7 @@ ConditionPathExists=!%E/niri/config.kdl
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/dms setup headless --compositor niri --skip-existing
+ExecStart=/usr/bin/dms setup headless --compositor niri --terminal alacritty --skip-existing
 
 [Install]
 WantedBy=niri.service
