@@ -13,6 +13,9 @@ rm -rf "${out}"
 mkdir -p "${out}/grub" "${out}/plymouth" "${out}/wallpapers" "${out}/calamares"
 
 rsvg-convert --width 96 --output "${out}/grub/logo.png" "${logo}"
+# GRUB 2.12 reports a false error at boot when a theme has no desktop image.
+echo '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="16" height="16" fill="#191724"/></svg>' |
+	rsvg-convert --output "${out}/grub/background.png"
 for size in 14 18; do
 	grub-mkfont --size "${size}" --output "${out}/grub/noto-sans-regular-${size}.pf2" "${noto}"
 done

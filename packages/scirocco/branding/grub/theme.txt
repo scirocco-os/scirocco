@@ -1,5 +1,6 @@
 title-text: ""
 desktop-color: "#191724"
+desktop-image: "background.png"
 terminal-font: "Noto Sans Regular 18"
 terminal-left: "10%"
 terminal-top: "10%"
