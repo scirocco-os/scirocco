@@ -30,7 +30,7 @@ set -euo pipefail
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install --yes --no-install-recommends live-build
+apt-get install --yes --no-install-recommends live-build apt-utils
 
 mkdir -p /work
 cp -a /src/auto /src/config /work/

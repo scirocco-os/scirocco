@@ -1,0 +1,8 @@
+# Calamares installs these from the medium, so it works offline.
+# One list per boot mode: grub-efi and grub-pc conflict.
+grub-efi
+grub-efi-amd64-signed
+shim-signed
+cryptsetup-initramfs
+cryptsetup
+keyutils
