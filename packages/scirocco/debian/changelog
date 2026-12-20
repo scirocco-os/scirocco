@@ -1,3 +1,13 @@
+scirocco (13.0~alpha4) trixie; urgency=medium
+
+  * The installer completes the installation again.
+  * The boot menu no longer shows a scaling error at boot.
+  * The firmware boot menu lists the system as Scirocco.
+  * In the live session the installer opens as a centered window, and the
+    dock shows the standard launcher, the installer, Firefox and Files.
+
+ -- Luca Pattocchio <info@lucapattocchio.dev>  Sun, 20 Dec 2026 13:30:00 +0100
+
 scirocco (13.0~alpha3) trixie; urgency=medium
 
   * The installer works without a network connection.
