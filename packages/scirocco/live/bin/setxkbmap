@@ -1,0 +1,68 @@
+#!/bin/sh
+
+# Calamares previews the chosen layout with setxkbmap, which reaches only
+# XWayland and leaves AltGr dead. Hand the layout to niri instead.
+
+set -eu
+
+case " $* " in
+	*" -print "* | *" -query "*)
+		exec /usr/bin/setxkbmap "$@"
+		;;
+esac
+
+layout=""
+variant=""
+model=""
+options=""
+
+while [ $# -gt 0 ]; do
+	case "$1" in
+		-layout)
+			layout="$2"
+			shift
+			;;
+		-variant)
+			variant="$2"
+			shift
+			;;
+		-model)
+			model="$2"
+			shift
+			;;
+		-option)
+			if [ -n "$2" ]; then
+				options="${options:+${options},}$2"
+			fi
+			shift
+			;;
+	esac
+	shift
+done
+
+first_layout="${layout%%,*}"
+if [ ! -e "/usr/share/X11/xkb/symbols/${first_layout}" ]; then
+	exit 0
+fi
+
+user="${SUDO_USER:?}"
+niri_dir="$(getent passwd "${user}" | cut -d: -f6)/.config/niri"
+
+cat > "${niri_dir}/live-keyboard.kdl" <<KDL
+input {
+    keyboard {
+        xkb {
+            layout "${layout}"
+            variant "${variant}"
+            model "${model}"
+            options "${options}"
+        }
+    }
+}
+KDL
+chown "${user}:" "${niri_dir}/live-keyboard.kdl"
+
+include='include optional=true "live-keyboard.kdl"'
+if ! grep -qxF "${include}" "${niri_dir}/config.kdl"; then
+	echo "${include}" >> "${niri_dir}/config.kdl"
+fi

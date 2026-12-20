@@ -5,3 +5,4 @@ live/calamares-install-debian.desktop usr/share/applications/
 live/calamares usr/share/scirocco-live/
 build/calamares/* usr/share/scirocco-live/calamares/branding/scirocco/
 build/live/session.json etc/scirocco/dms/
+live/bin/setxkbmap usr/libexec/scirocco-live/bin/
