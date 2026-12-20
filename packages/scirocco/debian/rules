@@ -7,6 +7,10 @@ include /usr/share/dpkg/pkg-info.mk
 
 override_dh_auto_build:
 	./render-artwork
+	# The live session pins the installer to the dock.
+	mkdir -p build/live
+	jq '. + {dockPins: {dock: ["calamares-install-debian"]}}' \
+		settings/dms/session.json > build/live/session.json
 
 override_dh_auto_clean:
 	rm -rf build

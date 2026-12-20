@@ -6,6 +6,7 @@ Build-Depends:
  debhelper-compat (= 13),
  fonts-noto-core,
  grub-common,
+ jq,
  librsvg2-bin,
  plymouth-themes,
 Standards-Version: 4.7.2
