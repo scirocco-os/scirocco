@@ -6,6 +6,7 @@ live/calamares usr/share/scirocco-live/
 build/calamares/* usr/share/scirocco-live/calamares/branding/scirocco/
 build/live/session.json etc/scirocco/dms/
 live/bin/setxkbmap usr/libexec/scirocco-live/bin/
+build/live/settings.json etc/scirocco/dms/
 live/niri/live.kdl usr/share/scirocco-live/niri/
 live/niri/scirocco-niri-live usr/libexec/scirocco-live/
 live/niri/live.conf usr/lib/systemd/user/scirocco-dms-setup.service.d/
