@@ -4,12 +4,13 @@ import calamares.slideshow 1.0;
 Presentation {
     id: presentation
 
-    Slide {
-        Rectangle {
-            anchors.fill: parent
-            color: "#191724"
-        }
+    // Slides sit inside a margin of the presentation.
+    Rectangle {
+        anchors.fill: parent
+        color: "#191724"
+    }
 
+    Slide {
         Image {
             id: logo
             source: "scirocco-logo.png"

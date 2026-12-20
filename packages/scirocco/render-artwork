@@ -34,4 +34,4 @@ for wallpaper in branding/wallpapers/*.svg; do
 done
 
 rsvg-convert --width 128 --output "${out}/calamares/scirocco-logo.png" "${logo}"
-rsvg-convert --width 256 --output "${out}/calamares/welcome.png" "${logo}"
+rsvg-convert --width 960 --height 540 --output "${out}/calamares/welcome.png" branding/wallpapers/scirocco-torre-pali-dark.svg

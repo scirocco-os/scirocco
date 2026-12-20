@@ -1,7 +1,7 @@
 ---
 componentName: scirocco
-welcomeStyleCalamares: true
-welcomeExpandingLogo: false
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
 windowExpanding: normal
 windowSize: 800px,580px
 windowPlacement: center
@@ -10,7 +10,7 @@ strings:
     shortProductName: Scirocco
     version: @VERSION@
     shortVersion: 13
-    versionedName: Scirocco @VERSION@
+    versionedName: Scirocco OS
     shortVersionedName: Scirocco 13
     bootloaderEntryName: Scirocco
     productUrl: https://sciroccoos.org
