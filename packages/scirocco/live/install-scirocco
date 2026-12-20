@@ -7,7 +7,7 @@ sudo mv /etc/fstab /etc/fstab.orig.calamares
 
 xhost +si:localuser:root
 sudo env DISPLAY="${DISPLAY}" \
-	PATH="/usr/libexec/scirocco-live/bin:${PATH}" \
+	PATH="/usr/libexec/scirocco-live/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
 	XDG_CONFIG_DIRS=/usr/share/scirocco-live \
 	XDG_DATA_DIRS=/usr/share/scirocco-live:/usr/share \
 	calamares -X
