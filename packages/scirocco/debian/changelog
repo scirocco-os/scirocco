@@ -1,3 +1,15 @@
+scirocco (13.0~alpha3) trixie; urgency=medium
+
+  * The installer works without a network connection.
+  * The installer has the Scirocco look, its own icon in the live dock and
+    applies the chosen keyboard layout, AltGr included, to the live session,
+    the console and the installed system.
+  * The live boot menu opens at the screen's native resolution.
+  * Alacritty follows the Dux Shell colors, and new users get the tinted
+    Dux Icons theme.
+
+ -- Luca Pattocchio <info@lucapattocchio.dev>  Sun, 20 Dec 2026 08:30:00 +0100
+
 scirocco (13.0~alpha2) trixie; urgency=medium
 
   * Firefox opens web links and HTML files, Image Viewer opens images and
