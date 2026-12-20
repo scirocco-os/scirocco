@@ -1,0 +1,6 @@
+#!/bin/sh
+# Usage: scirocco-niri-live CONFIG_HOME
+# Adds the live session rules to the niri config of the live user.
+set -eu
+
+echo 'include "/usr/share/scirocco-live/niri/live.kdl"' >> "$1/niri/config.kdl"

@@ -1,0 +1,7 @@
+// The installer opens as a centered window, not full screen.
+window-rule {
+    match app-id="(?i)^calamares$"
+    open-floating true
+    open-maximized false
+    open-fullscreen false
+}
