@@ -5,6 +5,7 @@
   "iconThemeDark": "dux-icons",
   "iconAppStyle": "tinted",
   "iconFileStyle": "standard",
+  "matugenTemplateAlacritty": false,
   "updaterCheckOnStart": true,
   "updaterNotify": true,
   "dockConfigs": [

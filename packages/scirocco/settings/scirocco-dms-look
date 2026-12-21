@@ -21,6 +21,17 @@ mkdir -p "$config_dir" "$state_dir" "$flag_dir"
 cp "$(source_of settings.json)" "$config_dir/"
 cp --update=none "$(source_of session.json)" "$state_dir/"
 
+# The Alacritty theme template, in place of the Dux one that settings.json
+# turns off. Copied, so the drop-in still works without scirocco-settings.
+matugen_dir="$1/matugen/dms"
+mkdir -p "$matugen_dir/configs"
+cp "$(source_of alacritty.toml)" "$matugen_dir/scirocco-alacritty.toml"
+cat > "$matugen_dir/configs/scirocco.toml" <<EOF
+[templates.scirocco-alacritty]
+input_path = '$matugen_dir/scirocco-alacritty.toml'
+output_path = '$1/alacritty/dank-theme.toml'
+EOF
+
 # Dux skips its welcome when settings.json exists: scirocco-dms-welcome opens it.
 touch "$flag_dir/dms-welcome"
 
