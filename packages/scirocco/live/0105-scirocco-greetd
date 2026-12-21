@@ -26,20 +26,12 @@ Cmdline ()
 
 Init ()
 {
-	case "${LIVE_CONFIG_NOAUTOLOGIN}" in
-		true)
-			exit 0
-			;;
-	esac
+	if [ "${LIVE_CONFIG_NOAUTOLOGIN}" = true ] || [ "${LIVE_CONFIG_NOX11AUTOLOGIN}" = true ]
+	then
+		exit 0
+	fi
 
-	case "${LIVE_CONFIG_NOX11AUTOLOGIN}" in
-		true)
-			exit 0
-			;;
-	esac
-
-	if ! pkg_is_installed "greetd" || \
-	   component_was_executed "scirocco-greetd"
+	if ! pkg_is_installed "greetd" || component_was_executed "scirocco-greetd"
 	then
 		exit 0
 	fi
