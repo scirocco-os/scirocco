@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Renders the PNG and GRUB font artwork from the SVG sources into build/.
+# Renders the artwork and the Calamares brandings into build/.
 
 set -e
 
@@ -10,7 +10,7 @@ noto=/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf
 spinner=/usr/share/plymouth/themes/spinner
 
 rm -rf "${out}"
-mkdir -p "${out}/grub" "${out}/plymouth" "${out}/wallpapers" "${out}/calamares"
+mkdir -p "${out}/grub" "${out}/plymouth" "${out}/wallpapers"
 
 rsvg-convert --width 96 --output "${out}/grub/logo.png" "${logo}"
 # GRUB 2.12 reports a false error at boot when a theme has no desktop image.
@@ -36,5 +36,17 @@ for wallpaper in branding/wallpapers/*.svg; do
 	rsvg-convert --width 3840 --height 2160 --output "${out}/wallpapers/${name}.png" "${wallpaper}"
 done
 
-rsvg-convert --width 128 --output "${out}/calamares/scirocco-logo.png" "${logo}"
-rsvg-convert --width 960 --height 540 --output "${out}/calamares/welcome.png" branding/wallpapers/scirocco-torre-pali-dark.svg
+# The Calamares branding, in Rosé Pine Dawn: Calamares draws the partition
+# names in black, unreadable on a dark background.
+calamares="${out}/calamares"
+mkdir -p "${calamares}"
+for template in live/calamares-branding/*; do
+	sed -e "s/@BASE@/#faf4ed/g" -e "s/@SURFACE@/#fffaf3/g" -e "s/@OVERLAY@/#f2e9e1/g" \
+		-e "s/@LINE@/#dfdad9/g" -e "s/@TEXT@/#575279/g" -e "s/@MUTED@/#797593/g" \
+		-e "s/@DISABLED@/#9893a5/g" -e "s/@GOLD@/#ea9d34/g" -e "s/@ON_GOLD@/#191724/g" \
+		"${template}" > "${calamares}/$(basename "${template}")"
+done
+sed -e "s/#ebbcba/#d7827e/g" -e "s/#f6c177/#ea9d34/g" -e "s/#eb6f92/#b4637a/g" "${logo}" |
+	rsvg-convert --width 128 --output "${calamares}/scirocco-logo.png"
+rsvg-convert --width 960 --height 540 --output "${calamares}/welcome.png" \
+	branding/wallpapers/scirocco-torre-pali-dawn.svg

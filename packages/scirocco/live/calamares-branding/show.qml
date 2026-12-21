@@ -7,7 +7,7 @@ Presentation {
     // Slides sit inside a margin of the presentation.
     Rectangle {
         anchors.fill: parent
-        color: "#191724"
+        color: "@BASE@"
     }
 
     Slide {
@@ -28,7 +28,7 @@ Presentation {
             width: 560
             text: qsTr("Installing Scirocco.<br/>"
                 + "The rest of the installation is automated and should complete in a few minutes.")
-            color: "#e0def4"
+            color: "@TEXT@"
             wrapMode: Text.WordWrap
             horizontalAlignment: Text.AlignHCenter
         }
