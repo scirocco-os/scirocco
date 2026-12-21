@@ -16,7 +16,7 @@ Vcs-Git: https://github.com/scirocco-os/scirocco.git
 Rules-Requires-Root: no
 
 # xwayland: xwayland-satellite runs it without depending on it.
-# fonts-noto-* instead of fonts-noto, which recommends CJK and extra fonts.
+# fonts-noto-* instead of fonts-noto, which recommends the extra fonts too.
 Package: scirocco-desktop
 Section: metapackages
 Architecture: all
@@ -61,6 +61,7 @@ Recommends:
  libpam-gnome-keyring,
  fonts-noto-core,
  fonts-noto-mono,
+ fonts-noto-cjk,
  fonts-noto-color-emoji,
  plymouth,
  plymouth-themes,
