@@ -6,6 +6,9 @@
     "primary": "#f6c177",
     "primaryText": "#191724",
     "primaryContainer": "#403d52",
+    "softPrimaryContainer": "#403d52",
+    "selectedContainer": "#403d52",
+    "onSelectedContainer": "#e0def4",
     "secondary": "#ebbcba",
     "surface": "#191724",
     "surfaceText": "#e0def4",
@@ -19,13 +22,21 @@
     "surfaceContainerLow": "#1f1d2e",
     "surfaceContainer": "#21202e",
     "surfaceContainerHigh": "#26233a",
-    "surfaceContainerHighest": "#403d52"
+    "surfaceContainerHighest": "#403d52",
+    "error": "#eb6f92",
+    "errorText": "#191724",
+    "warning": "#f6c177",
+    "info": "#9ccfd8",
+    "success": "#31748f"
   },
   "light": {
     "name": "Scirocco Dawn",
     "primary": "#ea9d34",
     "primaryText": "#191724",
     "primaryContainer": "#dfdad9",
+    "softPrimaryContainer": "#dfdad9",
+    "selectedContainer": "#dfdad9",
+    "onSelectedContainer": "#575279",
     "secondary": "#d7827e",
     "surface": "#faf4ed",
     "surfaceText": "#575279",
@@ -39,6 +50,11 @@
     "surfaceContainerLow": "#faf4ed",
     "surfaceContainer": "#f4ede8",
     "surfaceContainerHigh": "#f2e9e1",
-    "surfaceContainerHighest": "#dfdad9"
+    "surfaceContainerHighest": "#dfdad9",
+    "error": "#b4637a",
+    "errorText": "#191724",
+    "warning": "#ea9d34",
+    "info": "#56949f",
+    "success": "#286983"
   }
 }
