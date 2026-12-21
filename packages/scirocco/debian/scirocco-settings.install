@@ -5,3 +5,6 @@ settings/scirocco-dms-look usr/libexec/scirocco-settings/
 settings/dms/* usr/share/scirocco-settings/dms/
 settings/greeter/* usr/share/scirocco-settings/greeter/
 settings/niri-mimeapps.list usr/share/applications/
+settings/systemd/50-scirocco.conf usr/lib/systemd/system.conf.d/
+settings/systemd/50-scirocco.conf usr/lib/systemd/user.conf.d/
+settings/sysctl/50-scirocco.conf usr/lib/sysctl.d/
