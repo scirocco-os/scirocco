@@ -1,0 +1,47 @@
+// The Scirocco logo and labels in the terminal's yellow, cyan and red. A
+// configuration file replaces the module list too: this is the default one.
+{
+  "logo": {
+    "type": "file",
+    "source": "/usr/share/scirocco/fastfetch/logo.txt",
+    "color": {
+      "1": "yellow",
+      "2": "cyan",
+      "3": "red"
+    }
+  },
+  "display": {
+    "color": "yellow"
+  },
+  "modules": [
+    "title",
+    "separator",
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    "display",
+    "de",
+    "wm",
+    "wmtheme",
+    "theme",
+    "icons",
+    "font",
+    "cursor",
+    "terminal",
+    "terminalfont",
+    "cpu",
+    "gpu",
+    "memory",
+    "swap",
+    "disk",
+    "localip",
+    "battery",
+    "poweradapter",
+    "locale",
+    "break",
+    "colors"
+  ]
+}
