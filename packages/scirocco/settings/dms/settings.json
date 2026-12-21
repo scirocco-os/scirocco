@@ -4,6 +4,7 @@
   "customThemeFile": "/usr/share/scirocco/dms/theme.json",
   "iconThemeDark": "dux-icons",
   "iconAppStyle": "tinted",
+  "iconFileStyle": "standard",
   "updaterCheckOnStart": true,
   "updaterNotify": true,
   "dockConfigs": [
