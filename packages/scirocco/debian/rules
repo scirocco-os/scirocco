@@ -7,13 +7,10 @@ include /usr/share/dpkg/pkg-info.mk
 
 override_dh_auto_build:
 	./render-artwork
-	# The live session pins the installer, Firefox and Files to the dock, shows
-	# the standard launcher icon and hides the niri reload toasts.
+	# The live session also pins the installer and hides the niri reload toasts.
 	mkdir -p build/live
-	jq '. + {dockPins: {dock: ["calamares-install-debian", "firefox-esr", "org.gnome.Nautilus"]}, showConfigReloadToast: false}' \
+	jq '.dockPins.dock |= ["calamares-install-debian"] + . | .showConfigReloadToast = false' \
 		settings/dms/session.json > build/live/session.json
-	jq '.dockConfigs[0] |= (del(.launcherLogoCustomPath) | .launcherLogoMode = "apps")' \
-		settings/dms/settings.json > build/live/settings.json
 
 override_dh_auto_clean:
 	rm -rf build

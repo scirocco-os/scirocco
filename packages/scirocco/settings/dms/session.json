@@ -6,5 +6,11 @@
   "hiddenApps": [
     "vim",
     "qt6ct"
-  ]
+  ],
+  "dockPins": {
+    "dock": [
+      "firefox-esr",
+      "org.gnome.Nautilus"
+    ]
+  }
 }

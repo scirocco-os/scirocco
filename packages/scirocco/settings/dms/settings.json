@@ -10,8 +10,7 @@
     {
       "id": "dock",
       "name": "Dock",
-      "launcherLogoMode": "custom",
-      "launcherLogoCustomPath": "/usr/share/icons/hicolor/scalable/apps/scirocco-logo.svg"
+      "launcherLogoMode": "apps"
     }
   ]
 }
