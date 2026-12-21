@@ -123,22 +123,24 @@ Depends:
  ${misc:Depends},
 Description: Scirocco defaults for Niri, Dux Shell and Dux Greeter
  Writes the Dux Shell starter configuration for Niri at the first login of
- each user, through "dms setup", and the Scirocco theme, wallpaper and
- launcher logo for users without Dux Shell settings. Makes Firefox the default
- browser in the Niri session. The Dux Greeter uses the
- same look until a user syncs theirs. Every setting stays the user's to
+ each user, through "dms setup", and the Scirocco theme, wallpapers, icons
+ and dock for users without Dux Shell settings. Makes Firefox and Loupe the
+ default browser and image viewer in the Niri session. The Dux Greeter uses
+ the same look until a user syncs theirs. Every setting stays the user's to
  change.
+ .
+ Also gives Alacritty the Rosé Pine terminal colors, stops stuck services
+ after 30 seconds and favors zram swap.
 
 Package: scirocco-branding
 Architecture: all
 Depends:
  plymouth,
- plymouth-themes,
  ${misc:Depends},
 Description: Scirocco system identity
  Identifies the system as Scirocco in os-release, keeping ID=debian, and
- provides the Scirocco logo, wallpapers, Dux Shell theme and GRUB and Plymouth
- themes.
+ provides the Scirocco logo, wallpapers, Dux Shell theme, fastfetch logo and
+ GRUB and Plymouth themes.
 
 Package: scirocco-live
 Architecture: all
