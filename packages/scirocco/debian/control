@@ -139,7 +139,7 @@ Description: Scirocco defaults for Niri, Dux Shell and Dux Greeter
 Package: scirocco-branding
 Architecture: all
 Depends:
- plymouth,
+ plymouth-themes,
  ${misc:Depends},
 Description: Scirocco system identity
  Identifies the system as Scirocco in os-release, keeping ID=debian, and
