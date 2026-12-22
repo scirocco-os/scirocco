@@ -5,6 +5,7 @@ Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
 Build-Depends:
  debhelper-compat (= 13),
  fonts-noto-core,
+ gettext,
  grub-common,
  jq,
  librsvg2-bin,

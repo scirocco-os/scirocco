@@ -1,0 +1,27 @@
+#!/bin/sh
+
+# Compiles the translations of the welcome window into build/translations/.
+
+set -e
+
+out=build/translations
+
+rm -rf "${out}"
+mkdir -p "${out}"
+cp -r welcome/po "${out}/po"
+
+for translation in "${out}"/po/*.po; do
+	language="$(basename "${translation}" .po)"
+	messages="${out}/locale/${language}/LC_MESSAGES"
+
+	mkdir -p "${messages}"
+	msgfmt --check --output-file="${messages}/scirocco-welcome.mo" "${translation}"
+
+	echo "${language}" >> "${out}/po/LINGUAS"
+done
+
+msgfmt \
+	--desktop \
+	--template=welcome/org.sciroccoos.Welcome.desktop \
+	-d "${out}/po" \
+	--output-file="${out}/org.sciroccoos.Welcome.desktop"

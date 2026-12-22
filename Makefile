@@ -2,7 +2,7 @@ ISO := iso/out/scirocco-amd64.hybrid.iso
 OVMF_CODE ?= /usr/share/OVMF/OVMF_CODE_4M.fd
 OVMF_VARS ?= /usr/share/OVMF/OVMF_VARS_4M.fd
 
-.PHONY: packages iso run clean
+.PHONY: packages iso run translations clean
 
 packages:
 	./packages/build.sh
@@ -21,6 +21,10 @@ run: $(ISO)
 		-drive if=pflash,format=raw,readonly=on,file=$(OVMF_CODE) \
 		-drive if=pflash,format=raw,file=iso/out/ovmf-vars.fd \
 		-cdrom $(ISO)
+
+# Needs gettext.
+translations:
+	./packages/scirocco/update-translations
 
 clean:
 	rm -rf packages/out iso/out

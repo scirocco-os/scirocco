@@ -7,5 +7,6 @@ Exec=/usr/libexec/scirocco-welcome/scirocco-welcome
 Icon=scirocco-logo
 Terminal=false
 Categories=GTK;System;Documentation;
+# Keep the semicolons, the last one included.
 Keywords=welcome;help;support;guide;shortcuts;niri;debian;
 StartupNotify=true

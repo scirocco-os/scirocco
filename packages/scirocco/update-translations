@@ -1,0 +1,28 @@
+#!/bin/sh
+
+# Collects the texts of the welcome window into the .pot template and brings
+# the .po files up to date with it.
+
+set -e
+
+cd "$(dirname "$0")/welcome"
+
+template=po/scirocco-welcome.pot
+
+extract() {
+	xgettext \
+		--from-code=UTF-8 \
+		--add-comments \
+		--add-location=file \
+		--package-name=scirocco-welcome \
+		--msgid-bugs-address=https://github.com/scirocco-os/scirocco/issues \
+		--output="${template}" \
+		"$@"
+}
+
+extract --language=Python scirocco-welcome
+extract --language=Desktop --join-existing org.sciroccoos.Welcome.desktop
+
+for translation in po/*.po; do
+	msgmerge --quiet --add-location=file --update --backup=none "${translation}" "${template}"
+done

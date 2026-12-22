@@ -1,4 +1,5 @@
 welcome/scirocco-welcome usr/libexec/scirocco-welcome/
-welcome/org.sciroccoos.Welcome.desktop usr/share/applications/
+build/translations/org.sciroccoos.Welcome.desktop usr/share/applications/
 welcome/scirocco-welcome.service usr/lib/systemd/user/
 build/welcome/* usr/share/scirocco/welcome/
+build/translations/locale usr/share/

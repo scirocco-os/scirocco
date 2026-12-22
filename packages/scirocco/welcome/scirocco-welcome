@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Scirocco Help: points new users to the shell, the guides and the community."""
 
+import gettext
 import json
 import sys
 
@@ -12,27 +13,31 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 APP_ID = "org.sciroccoos.Welcome"
+TEXT_DOMAIN = "scirocco-welcome"
 THEME_FILE = "/usr/share/scirocco/dms/theme.json"
 BANNER_FILE = "/usr/share/scirocco/welcome/banner-{mode}.png"
 
+# Languages and texts without a translation stay in English.
+_ = gettext.translation(TEXT_DOMAIN, fallback=True).gettext
+
 SHELL_ACTIONS = [
     (
-        "Keyboard shortcuts",
-        "Open apps and move between windows",
+        _("Keyboard shortcuts"),
+        _("Open apps and move between windows"),
         "input-keyboard-symbolic",
         ["keybinds", "open", "niri"],
     ),
     (
-        "Personalize",
-        "Theme, wallpaper, bar and dock",
+        _("Personalize"),
+        _("Theme, wallpaper, bar and dock"),
         "preferences-desktop-wallpaper-symbolic",
         ["welcome", "open"],
     ),
 ]
 
 GUIDE_LINK = (
-    "Guide",
-    "First steps, software and updates",
+    _("Guide"),
+    _("First steps, software and updates"),
     "help-browser-symbolic",
     "https://sciroccoos.org/help/",
 )
@@ -40,19 +45,19 @@ GUIDE_LINK = (
 PROJECT_LINKS = [
     (
         "Debian",
-        "Packages, updates and security",
+        _("Packages, updates and security"),
         "drive-harddisk-symbolic",
         "https://www.debian.org/doc/",
     ),
     (
         "Niri",
-        "Windows side by side on a scrolling strip",
+        _("Windows side by side on a scrolling strip"),
         "view-dual-symbolic",
         "https://niri-wm.github.io/niri/",
     ),
     (
         "Dux Shell",
-        "Bar, launcher, dock and settings",
+        _("Bar, launcher, dock and settings"),
         "view-grid-symbolic",
         "https://duxlabs.dev/docs",
     ),
@@ -60,14 +65,14 @@ PROJECT_LINKS = [
 
 COMMUNITY_LINKS = [
     (
-        "Discussions",
-        "Ask a question or share an idea",
+        _("Discussions"),
+        _("Ask a question or share an idea"),
         "user-available-symbolic",
         "https://github.com/scirocco-os/scirocco/discussions",
     ),
     (
-        "Report a problem",
-        "Tell us what does not work",
+        _("Report a problem"),
+        _("Tell us what does not work"),
         "dialog-warning-symbolic",
         "https://github.com/scirocco-os/scirocco/issues",
     ),
@@ -94,7 +99,7 @@ class WelcomeWindow(Adw.ApplicationWindow):
         # Niri floats windows that cannot be resized.
         super().__init__(
             application=application,
-            title="Scirocco Help",
+            title=_("Scirocco Help"),
             default_width=860,
             default_height=680,
             resizable=False,
@@ -129,11 +134,13 @@ class WelcomeWindow(Adw.ApplicationWindow):
         )
         columns = Gtk.Box(spacing=24, homogeneous=True)
         columns.append(self.build_start_group())
-        columns.append(self.build_link_group("What Scirocco is made of", PROJECT_LINKS))
+        columns.append(
+            self.build_link_group(_("What Scirocco is made of"), PROJECT_LINKS)
+        )
 
         groups.append(self.build_heading())
         groups.append(columns)
-        groups.append(self.build_link_group("Community", COMMUNITY_LINKS))
+        groups.append(self.build_link_group(_("Community"), COMMUNITY_LINKS))
 
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         page.append(self.banner)
@@ -153,11 +160,11 @@ class WelcomeWindow(Adw.ApplicationWindow):
         return toolbar_view
 
     def build_heading(self):
-        title = Gtk.Label(label="Welcome to Scirocco", wrap=True)
+        title = Gtk.Label(label=_("Welcome to Scirocco"), wrap=True)
         title.add_css_class("title-1")
 
         description = Gtk.Label(
-            label="Debian Stable with Niri and Dux Shell, ready to use.",
+            label=_("Debian Stable with Niri and Dux Shell, ready to use."),
             wrap=True,
         )
         description.add_css_class("dim-label")
@@ -169,7 +176,7 @@ class WelcomeWindow(Adw.ApplicationWindow):
         return heading
 
     def build_start_group(self):
-        group = Adw.PreferencesGroup(title="Start here")
+        group = Adw.PreferencesGroup(title=_("Start here"))
 
         for title, subtitle, icon, command in SHELL_ACTIONS:
             row = self.build_row(title, subtitle, icon, "go-next-symbolic")
@@ -199,7 +206,12 @@ class WelcomeWindow(Adw.ApplicationWindow):
         image = Gtk.Image(icon_name=icon)
         image.add_css_class("project-icon")
 
-        row = Adw.ActionRow(title=title, subtitle=subtitle, activatable=True)
+        row = Adw.ActionRow(
+            title=title,
+            subtitle=subtitle,
+            use_markup=False,
+            activatable=True,
+        )
         row.add_prefix(image)
         row.add_suffix(Gtk.Image(icon_name=suffix_icon))
 
@@ -225,7 +237,7 @@ class WelcomeWindow(Adw.ApplicationWindow):
         try:
             process.wait_check_finish(result)
         except GLib.Error:
-            self.show_error("Dux Shell is not running")
+            self.show_error(_("Dux Shell is not running"))
 
     def on_link(self, _row, url):
         Gtk.UriLauncher(uri=url).launch(self, None, self.on_link_done)
@@ -234,7 +246,8 @@ class WelcomeWindow(Adw.ApplicationWindow):
         try:
             launcher.launch_finish(result)
         except GLib.Error:
-            self.show_error(f"Could not open {launcher.get_uri()}")
+            message = _("Could not open {address}")
+            self.show_error(message.format(address=launcher.get_uri()))
 
     def show_error(self, message):
         self.toasts.add_toast(Adw.Toast(title=message))

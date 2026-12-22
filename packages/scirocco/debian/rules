@@ -7,6 +7,7 @@ include /usr/share/dpkg/pkg-info.mk
 
 override_dh_auto_build:
 	./render-artwork
+	./build-translations
 	# The live session starts in light mode like the installer, pins the
 	# installer and hides the niri reload toasts.
 	mkdir -p build/live
