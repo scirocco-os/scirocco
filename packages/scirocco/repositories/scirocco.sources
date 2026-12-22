@@ -1,4 +1,4 @@
 Types: deb
-URIs: https://download.opensuse.org/repositories/home:/kasui92:/scirocco/Debian_13/
+URIs: https://download.opensuse.org/repositories/home:/scirocco-os/Debian_13/
 Suites: /
 Signed-By: /etc/apt/keyrings/scirocco.asc
