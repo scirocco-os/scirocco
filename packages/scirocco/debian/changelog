@@ -1,3 +1,17 @@
+scirocco (13.0~alpha6) trixie; urgency=medium
+
+  * A Scirocco welcome opens at the first login, with links to the shortcuts,
+    the settings, the guides and the community. The launcher lists it as
+    Scirocco Help.
+  * Debian and Scirocco updates, new kernels included, install on their own.
+    The Dux Shell updater waits for them to finish.
+  * Apps, files and folders use the Dux color icons.
+  * The boot menu uses the Scirocco theme on UEFI only, so it no longer
+    freezes on virtual machines with a legacy BIOS.
+  * The ISO is also available for arm64.
+
+ -- Luca Pattocchio <info@lucapattocchio.dev>  Tue, 22 Dec 2026 09:32:18 +0100
+
 scirocco (13.0~alpha5) trixie; urgency=medium
 
   * The installer has a step bar and the Rosé Pine Dawn look, and the live
