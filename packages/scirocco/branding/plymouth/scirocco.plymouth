@@ -15,32 +15,13 @@ Transition=none
 TransitionDuration=0.0
 BackgroundStartColor=0x191724
 BackgroundEndColor=0x191724
-ProgressBarBackgroundColor=0x26233a
-ProgressBarForegroundColor=0xf6c177
 MessageBelowAnimation=true
 
 [boot-up]
 UseEndAnimation=false
-UseFirmwareBackground=false
 
 [shutdown]
 UseEndAnimation=false
-UseFirmwareBackground=false
 
 [reboot]
 UseEndAnimation=false
-UseFirmwareBackground=false
-
-[updates]
-SuppressMessages=true
-ProgressBarShowPercentComplete=true
-UseProgressBar=true
-Title=Installing updates...
-SubTitle=Do not turn off your computer
-
-[system-upgrade]
-SuppressMessages=true
-ProgressBarShowPercentComplete=true
-UseProgressBar=true
-Title=Upgrading the system...
-SubTitle=Do not turn off your computer

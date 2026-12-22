@@ -109,7 +109,6 @@ class WelcomeWindow(Adw.ApplicationWindow):
 
         self.banner = Gtk.Picture(
             content_fit=Gtk.ContentFit.COVER,
-            can_shrink=True,
             height_request=190,
         )
         self.toasts = Adw.ToastOverlay(child=self.build_content())
@@ -216,15 +215,10 @@ class WelcomeWindow(Adw.ApplicationWindow):
         self.banner.set_filename(BANNER_FILE.format(mode=mode))
 
     def on_shell_action(self, _row, command):
-        try:
-            process = Gio.Subprocess.new(
-                ["dms", "ipc", "call", *command],
-                Gio.SubprocessFlags.STDOUT_SILENCE,
-            )
-        except GLib.Error:
-            self.show_error("Dux Shell is not installed")
-            return
-
+        process = Gio.Subprocess.new(
+            ["dms", "ipc", "call", *command],
+            Gio.SubprocessFlags.STDOUT_SILENCE,
+        )
         process.wait_check_async(None, self.on_shell_action_done)
 
     def on_shell_action_done(self, process, result):
