@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Renders the artwork and the Calamares brandings into build/.
+# Renders the artwork into build/.
 
 set -e
 
@@ -10,7 +10,7 @@ noto=/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf
 spinner=/usr/share/plymouth/themes/spinner
 
 rm -rf "${out}"
-mkdir -p "${out}/grub" "${out}/plymouth" "${out}/wallpapers" "${out}/welcome"
+mkdir -p "${out}/calamares" "${out}/grub" "${out}/plymouth" "${out}/wallpapers" "${out}/welcome"
 
 rsvg-convert --width 96 --output "${out}/grub/logo.png" "${logo}"
 # GRUB 2.12 reports a false error at boot when a theme has no desktop image.
@@ -37,23 +37,16 @@ for wallpaper in branding/wallpapers/*.svg; do
 done
 
 # A strip of the wallpaper, from the top of the sun to the water.
-for mode in dark:dark dawn:light; do
+render_banner() {
 	rsvg-convert --width 1720 --height 968 --page-width 1720 --page-height 380 --top=-215 \
-		--output "${out}/welcome/banner-${mode#*:}.png" \
-		"branding/wallpapers/scirocco-torre-pali-${mode%:*}.svg"
-done
+		--output "${out}/welcome/$2" "branding/wallpapers/$1"
+}
 
-# The Calamares branding, in Rosé Pine Dawn: Calamares draws the partition
-# names in black, unreadable on a dark background.
-calamares="${out}/calamares"
-mkdir -p "${calamares}"
-for template in live/calamares-branding/*; do
-	sed -e "s/@BASE@/#faf4ed/g" -e "s/@SURFACE@/#fffaf3/g" -e "s/@OVERLAY@/#f2e9e1/g" \
-		-e "s/@LINE@/#dfdad9/g" -e "s/@TEXT@/#575279/g" -e "s/@MUTED@/#797593/g" \
-		-e "s/@DISABLED@/#9893a5/g" -e "s/@GOLD@/#ea9d34/g" -e "s/@ON_GOLD@/#191724/g" \
-		"${template}" > "${calamares}/$(basename "${template}")"
-done
+render_banner scirocco-torre-pali-dark.svg banner-dark.png
+render_banner scirocco-torre-pali-dawn.svg banner-light.png
+
+# The installer images, in the Rosé Pine Dawn colors.
 sed -e "s/#ebbcba/#d7827e/g" -e "s/#f6c177/#ea9d34/g" -e "s/#eb6f92/#b4637a/g" "${logo}" |
-	rsvg-convert --width 128 --output "${calamares}/scirocco-logo.png"
-rsvg-convert --width 960 --height 540 --output "${calamares}/welcome.png" \
+	rsvg-convert --width 128 --output "${out}/calamares/scirocco-logo.png"
+rsvg-convert --width 960 --height 540 --output "${out}/calamares/welcome.png" \
 	branding/wallpapers/scirocco-torre-pali-dawn.svg

@@ -1,10 +1,11 @@
-/* Rosé Pine Dawn: render-artwork fills in the colors. */
+/* Rosé Pine Dawn: Calamares draws the partition names in black, unreadable on
+   a dark background. */
 
 QWidget {
-    background-color: @BASE@;
-    color: @TEXT@;
-    selection-background-color: @LINE@;
-    selection-color: @TEXT@;
+    background-color: #faf4ed;
+    color: #575279;
+    selection-background-color: #dfdad9;
+    selection-color: #575279;
 }
 
 QLabel {
@@ -18,14 +19,14 @@ QLabel {
 
 QLineEdit, QComboBox, QSpinBox, QTextEdit, QTextBrowser, QPlainTextEdit,
 QListView, QTreeView, QTableView {
-    background-color: @SURFACE@;
-    border: 1px solid @LINE@;
+    background-color: #fffaf3;
+    border: 1px solid #dfdad9;
     border-radius: 8px;
     padding: 4px 8px;
 }
 
 QLineEdit:focus, QComboBox:focus, QSpinBox:focus {
-    border-color: @GOLD@;
+    border-color: #ea9d34;
 }
 
 QListView, QTreeView, QTableView {
@@ -33,12 +34,12 @@ QListView, QTreeView, QTableView {
 }
 
 QListView::item:hover, QTreeView::item:hover {
-    background-color: @OVERLAY@;
+    background-color: #f2e9e1;
 }
 
 QListView::item:selected, QTreeView::item:selected, QTableView::item:selected {
-    background-color: @LINE@;
-    color: @TEXT@;
+    background-color: #dfdad9;
+    color: #575279;
 }
 
 /* A plain list popup, without the white scroll arrows of the menu popup. */
@@ -59,34 +60,34 @@ QComboBox::down-arrow {
 }
 
 QComboBox QAbstractItemView {
-    background-color: @SURFACE@;
-    border: 1px solid @LINE@;
+    background-color: #fffaf3;
+    border: 1px solid #dfdad9;
     border-radius: 0px;
     padding: 4px;
 }
 
 QHeaderView::section {
-    background-color: @OVERLAY@;
-    color: @MUTED@;
+    background-color: #f2e9e1;
+    color: #797593;
     border: none;
     padding: 4px 8px;
 }
 
 QPushButton {
-    background-color: @OVERLAY@;
-    border: 1px solid @LINE@;
+    background-color: #f2e9e1;
+    border: 1px solid #dfdad9;
     border-radius: 15px;
     min-height: 18px;
     padding: 5px 18px;
 }
 
 QPushButton:hover {
-    background-color: @LINE@;
+    background-color: #dfdad9;
 }
 
 QPushButton:disabled {
-    color: @DISABLED@;
-    border-color: @OVERLAY@;
+    color: #9893a5;
+    border-color: #f2e9e1;
 }
 
 QPushButton#view-button-back, QPushButton#view-button-next, QPushButton#view-button-cancel {
@@ -98,9 +99,9 @@ QPushButton#view-button-cancel {
 }
 
 QPushButton#view-button-next:enabled {
-    background-color: @GOLD@;
-    border-color: @GOLD@;
-    color: @ON_GOLD@;
+    background-color: #ea9d34;
+    border-color: #ea9d34;
+    color: #191724;
 }
 
 QCheckBox, QRadioButton {
@@ -111,8 +112,8 @@ QCheckBox, QRadioButton {
 QCheckBox::indicator, QRadioButton::indicator {
     width: 14px;
     height: 14px;
-    border: 1px solid @MUTED@;
-    background-color: @SURFACE@;
+    border: 1px solid #797593;
+    background-color: #fffaf3;
 }
 
 QCheckBox::indicator {
@@ -124,28 +125,28 @@ QRadioButton::indicator {
 }
 
 QCheckBox::indicator:checked {
-    border-color: @GOLD@;
-    background-color: @GOLD@;
+    border-color: #ea9d34;
+    background-color: #ea9d34;
     image: url(/usr/share/scirocco-live/calamares/branding/scirocco/check.svg);
 }
 
 QRadioButton::indicator:checked {
-    border: 5px solid @GOLD@;
+    border: 5px solid #ea9d34;
     width: 6px;
     height: 6px;
-    background-color: @ON_GOLD@;
+    background-color: #191724;
 }
 
 QProgressBar {
-    background-color: @OVERLAY@;
+    background-color: #f2e9e1;
     border: none;
     border-radius: 6px;
-    color: @TEXT@;
+    color: #575279;
     text-align: center;
 }
 
 QProgressBar::chunk {
-    background-color: @GOLD@;
+    background-color: #ea9d34;
     border-radius: 6px;
 }
 
@@ -164,7 +165,7 @@ QScrollBar:horizontal {
 }
 
 QScrollBar::handle {
-    background-color: @LINE@;
+    background-color: #dfdad9;
     border-radius: 4px;
     min-height: 32px;
     min-width: 32px;
@@ -182,9 +183,9 @@ QScrollBar::add-page, QScrollBar::sub-page {
 }
 
 QToolTip {
-    background-color: @OVERLAY@;
-    color: @TEXT@;
-    border: 1px solid @LINE@;
+    background-color: #f2e9e1;
+    color: #575279;
+    border: 1px solid #dfdad9;
 }
 
 /* The Dux greeter has its own autologin setting: Calamares cannot configure it. */

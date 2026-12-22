@@ -4,7 +4,7 @@ import io.calamares.ui 1.0;
 // The installer steps, as a bar above the pages: done, current, still to come.
 Rectangle {
     height: 52
-    color: "@BASE@"
+    color: "#faf4ed"
 
     Row {
         anchors.centerIn: parent
@@ -21,13 +21,13 @@ Rectangle {
                 width: label.implicitWidth + 24
                 height: 28
                 radius: height / 2
-                color: current ? "@GOLD@" : "transparent"
+                color: current ? "#ea9d34" : "transparent"
 
                 Text {
                     id: label
                     anchors.centerIn: parent
                     text: display
-                    color: parent.current ? "@ON_GOLD@" : (parent.done ? "@TEXT@" : "@DISABLED@")
+                    color: parent.current ? "#191724" : (parent.done ? "#575279" : "#9893a5")
                 }
             }
         }

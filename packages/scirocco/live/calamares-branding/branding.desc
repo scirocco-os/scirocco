@@ -25,7 +25,7 @@ slideshow: "show.qml"
 slideshowAPI: 2
 # Required by Calamares, but calamares-sidebar.qml has its own colors.
 style:
-    SidebarBackground: "@BASE@"
-    SidebarText: "@TEXT@"
-    SidebarTextCurrent: "@ON_GOLD@"
-    SidebarBackgroundCurrent: "@GOLD@"
+    SidebarBackground: "#faf4ed"
+    SidebarText: "#575279"
+    SidebarTextCurrent: "#191724"
+    SidebarBackgroundCurrent: "#ea9d34"
