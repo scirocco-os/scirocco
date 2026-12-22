@@ -1,3 +1,13 @@
+scirocco (13.0~alpha7) trixie; urgency=medium
+
+  * The Scirocco packages move to the scirocco-os project on the openSUSE
+    Build Service. Installed systems switch to it on their own.
+  * The addresses and the signing keys of the Scirocco and Dux Shell
+    repositories come from a package, so they can change with an update.
+  * Upgrades from Alpha 5 no longer leave the link of a removed service.
+
+ -- Luca Pattocchio <info@lucapattocchio.dev>  Tue, 22 Dec 2026 15:28:53 +0100
+
 scirocco (13.0~alpha6) trixie; urgency=medium
 
   * A Scirocco welcome opens at the first login, with links to the shortcuts,
