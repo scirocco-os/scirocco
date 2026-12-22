@@ -1,5 +1,4 @@
-// The Scirocco logo and labels in the terminal's yellow, cyan and red. A
-// configuration file replaces the module list too: this is the default one.
+// The module list is the default one: a configuration file has to repeat it.
 {
   "logo": {
     "type": "file",

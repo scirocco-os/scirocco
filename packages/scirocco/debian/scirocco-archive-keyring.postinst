@@ -1,8 +1,8 @@
 #!/bin/sh
 set -e
 
-# The repositories come from scirocco.sources and duxlabs.sources: apt refuses
-# the same address listed twice with different keys.
+# Lists of the ISO build and of the first alphas: apt refuses the same address
+# with two different keys.
 if [ "$1" = configure ]; then
 	for name in scirocco dms dux-repo; do
 		list="/etc/apt/sources.list.d/$name.list"

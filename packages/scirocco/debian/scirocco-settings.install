@@ -4,4 +4,4 @@ settings/scirocco-dms-look usr/libexec/scirocco-settings/
 settings/dms/* usr/share/scirocco-settings/dms/
 settings/greeter/* usr/share/scirocco-settings/greeter/
 settings/niri-mimeapps.list usr/share/applications/
-settings/apt/52scirocco etc/apt/apt.conf.d/
+settings/52scirocco etc/apt/apt.conf.d/
