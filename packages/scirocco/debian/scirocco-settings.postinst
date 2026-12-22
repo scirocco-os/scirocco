@@ -11,4 +11,9 @@ if [ "$1" = configure ] && [ -d /var/cache/dms-greeter ]; then
 	done
 fi
 
+# Link of a service that is no longer shipped.
+if [ "$1" = configure ] && dpkg --compare-versions "$2" lt-nl 13.0~alpha7~; then
+	deb-systemd-helper --user purge scirocco-dms-welcome.service > /dev/null || true
+fi
+
 #DEBHELPER#
