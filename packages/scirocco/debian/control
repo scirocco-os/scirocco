@@ -97,8 +97,8 @@ Recommends:
  unattended-upgrades,
 Description: Scirocco base system tools
  Recommends the command line tools, file system support, zram swap, clock
- synchronization, keyboard layout configuration and automatic security
- updates of a Scirocco system.
+ synchronization, keyboard layout configuration and automatic updates of a
+ Scirocco system. Favors zram swap and stops stuck services after 30 seconds.
 
 # The files are in /etc, so removing the package keeps Dux Shell updated.
 Package: scirocco-archive-keyring
@@ -142,9 +142,8 @@ Description: Scirocco defaults for Niri, Dux Shell and Dux Greeter
  the same look until a user syncs theirs. Every setting stays the user's to
  change.
  .
- Also gives Alacritty the Rosé Pine terminal colors, stops stuck services
- after 30 seconds, favors zram swap and lets the Dux Shell updater wait for
- automatic updates.
+ Also gives Alacritty the Rosé Pine terminal colors and lets the Dux Shell
+ updater wait for automatic updates.
 
 Package: scirocco-branding
 Architecture: all
