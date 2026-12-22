@@ -9,3 +9,5 @@ live/bin/setxkbmap usr/libexec/scirocco-live/bin/
 live/niri/live.kdl usr/share/scirocco-live/niri/
 live/niri/scirocco-niri-live usr/libexec/scirocco-live/
 live/niri/live.conf usr/lib/systemd/user/scirocco-dms-setup.service.d/
+live/systemd/scirocco-live.conf usr/lib/systemd/system/apt-daily.timer.d/
+live/systemd/scirocco-live.conf usr/lib/systemd/system/apt-daily-upgrade.timer.d/

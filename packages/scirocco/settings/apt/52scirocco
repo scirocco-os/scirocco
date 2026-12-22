@@ -1,0 +1,8 @@
+// Automatic updates cover the Scirocco packages too. Dux Shell stays with its
+// own updater.
+Unattended-Upgrade::Origins-Pattern {
+	"label=home:kasui92:scirocco";
+};
+
+// The Dux Shell updater waits for an automatic update instead of failing.
+DPkg::Lock::Timeout "300";
