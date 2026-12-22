@@ -2,20 +2,36 @@
 
 set -e
 
+# Native builds only: the ISO gets the architecture of the build container.
+architecture="$(dpkg --print-architecture)"
+
+case "${architecture}" in
+	amd64)
+		bootloaders="grub-efi,grub-pc"
+		;;
+	arm64)
+		bootloaders="grub-efi"
+		;;
+	*)
+		echo "Unsupported architecture: ${architecture}" >&2
+		exit 1
+		;;
+esac
+
 # Firmware comes from scirocco-firmware.
 lb config noauto \
 	--mode debian \
 	--distribution trixie \
-	--architecture amd64 \
+	--architecture "${architecture}" \
 	--archive-areas "main contrib non-free non-free-firmware" \
 	--security true \
 	--updates true \
 	--debootstrap-options "--include=ca-certificates" \
-	--linux-flavours amd64 \
+	--linux-flavours "${architecture}" \
 	--firmware-chroot false \
 	--firmware-binary false \
 	--binary-images iso-hybrid \
-	--bootloaders "grub-efi,grub-pc" \
+	--bootloaders "${bootloaders}" \
 	--uefi-secure-boot enable \
 	--image-name scirocco \
 	--iso-application "Scirocco" \

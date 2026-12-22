@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# Builds the ISO in a privileged container from packages/out/ into iso/out/.
+# Builds the ISO in a privileged container from packages/out/ into iso/out/,
+# for the architecture of the container.
 #
 # CONTAINER_ENGINE  docker (default) or podman
 # BUILDER_IMAGE     default debian:trixie
@@ -43,12 +44,17 @@ dpkg-deb --extract /packages/scirocco-branding_*.deb /tmp/branding
 mkdir -p config/bootloaders/grub-pc/live-theme
 cp /tmp/branding/usr/share/grub/themes/scirocco/* config/bootloaders/grub-pc/live-theme/
 
-ln -s /cache cache
+# The cached bootstrap is only good for its own architecture.
+architecture="$(dpkg --print-architecture)"
+mkdir -p "/cache/${architecture}"
+ln -s "/cache/${architecture}" cache
 lb config
 lb build
 
-cp scirocco-amd64.hybrid.iso /out/
-chown "${HOST_UID}:${HOST_GID}" /out/scirocco-amd64.hybrid.iso
+iso="scirocco-${architecture}.hybrid.iso"
+cp "${iso}" /out/
+chown "${HOST_UID}:${HOST_GID}" "/out/${iso}"
+echo "ISO: iso/out/${iso}"
 '
 
 "${container_engine}" run --rm --privileged \
@@ -60,5 +66,3 @@ chown "${HOST_UID}:${HOST_GID}" /out/scirocco-amd64.hybrid.iso
 	--volume "${cache_volume}:/cache" \
 	"${builder_image}" \
 	bash -c "${build_script}"
-
-echo "ISO: ${output_dir}/scirocco-amd64.hybrid.iso"

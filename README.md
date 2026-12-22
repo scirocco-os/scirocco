@@ -22,13 +22,14 @@ by, the Debian Project, the Niri developers or Dux Labs.
 
 ## Building the ISO
 
-Requires Docker or Podman. QEMU and OVMF are needed only to boot the image.
+Requires Docker or Podman, on an amd64 or arm64 machine: the ISO gets the same
+architecture. QEMU and OVMF are needed only to boot the amd64 image.
 
 ```sh
 make packages                     # build the scirocco-* packages into packages/out
-make iso                          # build them and iso/out/scirocco-amd64.hybrid.iso
+make iso                          # build them and iso/out/scirocco-*.hybrid.iso
 make iso CONTAINER_ENGINE=podman  # Podman, run as root
-make run                          # boot it in QEMU with UEFI
+make run                          # boot the amd64 one in QEMU with UEFI
 make clean                        # remove packages/out and iso/out
 ```
 
