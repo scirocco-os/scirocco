@@ -44,6 +44,15 @@ dpkg-deb --extract /packages/scirocco-branding_*.deb /tmp/branding
 mkdir -p config/bootloaders/grub-pc/live-theme
 cp /tmp/branding/usr/share/grub/themes/scirocco/* config/bootloaders/grub-pc/live-theme/
 
+# The build uses the repositories of scirocco-archive-keyring, which then replaces
+# these copies with its own files.
+dpkg-deb --extract /packages/scirocco-archive-keyring_*.deb /tmp/repositories
+awk "/^URIs:/ { print \"deb \" \$2 \" /\" }" /tmp/repositories/etc/apt/sources.list.d/*.sources \
+	> config/archives/scirocco.list.chroot
+for key in /tmp/repositories/etc/apt/keyrings/*.asc; do
+	cp "${key}" "config/archives/$(basename "${key}" .asc).key.chroot"
+done
+
 # The cached bootstrap is only good for its own architecture.
 architecture="$(dpkg --print-architecture)"
 mkdir -p "/cache/${architecture}"

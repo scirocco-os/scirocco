@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+
+# The repositories come from scirocco.sources and duxlabs.sources: apt refuses
+# the same address listed twice with different keys.
+if [ "$1" = configure ]; then
+	for name in scirocco dms dux-repo; do
+		list="/etc/apt/sources.list.d/$name.list"
+		if [ -f "$list" ]; then
+			sed -i '\#^deb https://download.opensuse.org/repositories/home:/\(kasui92\|duxlabs-dev\):/#d' "$list"
+			if [ ! -s "$list" ]; then
+				rm "$list"
+			fi
+		fi
+	done
+	rm -f /etc/apt/trusted.gpg.d/scirocco.key.asc /etc/apt/trusted.gpg.d/duxlabs-dev.key.asc
+fi
+
+#DEBHELPER#

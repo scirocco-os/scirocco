@@ -1,0 +1,9 @@
+Types: deb
+URIs: https://download.opensuse.org/repositories/home:/duxlabs-dev:/dms/Debian_13/
+Suites: /
+Signed-By: /etc/apt/keyrings/duxlabs-dev.asc
+
+Types: deb
+URIs: https://download.opensuse.org/repositories/home:/duxlabs-dev:/dux-repo/Debian_13/
+Suites: /
+Signed-By: /etc/apt/keyrings/duxlabs-dev.asc

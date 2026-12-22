@@ -1,0 +1,3 @@
+repositories/*.asc etc/apt/keyrings/
+repositories/*.sources etc/apt/sources.list.d/
+repositories/51scirocco-repositories etc/apt/apt.conf.d/

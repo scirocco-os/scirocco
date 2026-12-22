@@ -100,6 +100,15 @@ Description: Scirocco base system tools
  synchronization, keyboard layout configuration and automatic security
  updates of a Scirocco system.
 
+# The files are in /etc, so removing the package keeps Dux Shell updated.
+Package: scirocco-archive-keyring
+Architecture: all
+Depends:
+ ${misc:Depends},
+Description: Scirocco and Dux Labs package repositories
+ Sets up the apt repositories of Scirocco and Dux Labs with their signing keys
+ and includes the Scirocco packages in automatic updates.
+
 Package: scirocco-firmware
 Section: metapackages
 Architecture: all
@@ -122,6 +131,7 @@ Depends:
  niri,
  dms,
  dux-greeter,
+ scirocco-archive-keyring,
  scirocco-branding,
  ${misc:Depends},
 Description: Scirocco defaults for Niri, Dux Shell and Dux Greeter
@@ -133,7 +143,7 @@ Description: Scirocco defaults for Niri, Dux Shell and Dux Greeter
  change.
  .
  Also gives Alacritty the Rosé Pine terminal colors, stops stuck services
- after 30 seconds, favors zram swap and includes the Scirocco packages in
+ after 30 seconds, favors zram swap and lets the Dux Shell updater wait for
  automatic updates.
 
 Package: scirocco-branding
