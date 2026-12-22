@@ -10,7 +10,7 @@ noto=/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf
 spinner=/usr/share/plymouth/themes/spinner
 
 rm -rf "${out}"
-mkdir -p "${out}/grub" "${out}/plymouth" "${out}/wallpapers"
+mkdir -p "${out}/grub" "${out}/plymouth" "${out}/wallpapers" "${out}/welcome"
 
 rsvg-convert --width 96 --output "${out}/grub/logo.png" "${logo}"
 # GRUB 2.12 reports a false error at boot when a theme has no desktop image.
@@ -34,6 +34,13 @@ done
 for wallpaper in branding/wallpapers/*.svg; do
 	name="$(basename "${wallpaper}" .svg)"
 	rsvg-convert --width 3840 --height 2160 --output "${out}/wallpapers/${name}.png" "${wallpaper}"
+done
+
+# A strip of the wallpaper, from the top of the sun to the water.
+for mode in dark:dark dawn:light; do
+	rsvg-convert --width 1720 --height 968 --page-width 1720 --page-height 380 --top=-215 \
+		--output "${out}/welcome/banner-${mode#*:}.png" \
+		"branding/wallpapers/scirocco-torre-pali-${mode%:*}.svg"
 done
 
 # The Calamares branding, in Rosé Pine Dawn: Calamares draws the partition

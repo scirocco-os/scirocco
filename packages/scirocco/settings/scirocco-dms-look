@@ -32,10 +32,10 @@ input_path = '$matugen_dir/scirocco-alacritty.toml'
 output_path = '$1/alacritty/dank-theme.toml'
 EOF
 
-# Dux skips its welcome when settings.json exists: scirocco-dms-welcome opens it.
-touch "$flag_dir/dms-welcome"
+# Read by scirocco-welcome.
+touch "$flag_dir/welcome"
 
-# It would also show its release notes: mark them seen.
+# Dux would show its release notes: mark them seen.
 release_line="$(dms version | sed -n 's/^dms v\([0-9]*\.[0-9]*\).*/\1/p')"
 if [ -n "$release_line" ]; then
 	echo "$release_line" > "$config_dir/.changelog-$release_line"

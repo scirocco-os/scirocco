@@ -1,0 +1,259 @@
+#!/usr/bin/python3
+"""Scirocco Help: points new users to the shell, the guides and the community."""
+
+import json
+import sys
+
+import gi
+
+gi.require_version("Adw", "1")
+gi.require_version("Gtk", "4.0")
+
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
+
+APP_ID = "org.sciroccoos.Welcome"
+THEME_FILE = "/usr/share/scirocco/dms/theme.json"
+BANNER_FILE = "/usr/share/scirocco/welcome/banner-{mode}.png"
+
+SHELL_ACTIONS = [
+    (
+        "Keyboard shortcuts",
+        "Open apps and move between windows",
+        "input-keyboard-symbolic",
+        ["keybinds", "open", "niri"],
+    ),
+    (
+        "Personalize",
+        "Theme, wallpaper, bar and dock",
+        "preferences-desktop-wallpaper-symbolic",
+        ["welcome", "open"],
+    ),
+]
+
+GUIDE_LINK = (
+    "Guide",
+    "First steps, software and updates",
+    "help-browser-symbolic",
+    "https://sciroccoos.org/help/",
+)
+
+PROJECT_LINKS = [
+    (
+        "Debian",
+        "Packages, updates and security",
+        "drive-harddisk-symbolic",
+        "https://www.debian.org/doc/",
+    ),
+    (
+        "Niri",
+        "Windows side by side on a scrolling strip",
+        "view-dual-symbolic",
+        "https://niri-wm.github.io/niri/",
+    ),
+    (
+        "Dux Shell",
+        "Bar, launcher, dock and settings",
+        "view-grid-symbolic",
+        "https://duxlabs.dev/docs",
+    ),
+]
+
+COMMUNITY_LINKS = [
+    (
+        "Discussions",
+        "Ask a question or share an idea",
+        "user-available-symbolic",
+        "https://github.com/scirocco-os/scirocco/discussions",
+    ),
+    (
+        "Report a problem",
+        "Tell us what does not work",
+        "dialog-warning-symbolic",
+        "https://github.com/scirocco-os/scirocco/issues",
+    ),
+]
+
+STYLE = """
+window {{
+    --window-bg-color: {background};
+    --window-fg-color: {backgroundText};
+    --card-bg-color: {surfaceContainerHigh};
+    --card-fg-color: {surfaceText};
+    --accent-bg-color: {primary};
+    --accent-fg-color: {primaryText};
+}}
+
+.project-icon {{
+    color: {primary};
+}}
+"""
+
+
+class WelcomeWindow(Adw.ApplicationWindow):
+    def __init__(self, application):
+        # Niri floats windows that cannot be resized.
+        super().__init__(
+            application=application,
+            title="Scirocco Help",
+            default_width=860,
+            default_height=680,
+            resizable=False,
+        )
+
+        self.style_provider = Gtk.CssProvider()
+        Gtk.StyleContext.add_provider_for_display(
+            Gdk.Display.get_default(),
+            self.style_provider,
+            Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
+        )
+
+        self.banner = Gtk.Picture(
+            content_fit=Gtk.ContentFit.COVER,
+            can_shrink=True,
+            height_request=190,
+        )
+        self.toasts = Adw.ToastOverlay(child=self.build_content())
+        self.set_content(self.toasts)
+
+        style_manager = Adw.StyleManager.get_default()
+        style_manager.connect("notify::dark", self.on_mode_changed)
+        self.on_mode_changed(style_manager)
+
+    def build_content(self):
+        groups = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=20,
+            margin_top=16,
+            margin_bottom=24,
+            margin_start=32,
+            margin_end=32,
+        )
+        columns = Gtk.Box(spacing=24, homogeneous=True)
+        columns.append(self.build_start_group())
+        columns.append(self.build_link_group("What Scirocco is made of", PROJECT_LINKS))
+
+        groups.append(self.build_heading())
+        groups.append(columns)
+        groups.append(self.build_link_group("Community", COMMUNITY_LINKS))
+
+        page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        page.append(self.banner)
+        page.append(groups)
+
+        toolbar_view = Adw.ToolbarView(
+            content=Gtk.ScrolledWindow(
+                child=page,
+                hscrollbar_policy=Gtk.PolicyType.NEVER,
+            ),
+            extend_content_to_top_edge=True,
+        )
+        toolbar_view.add_top_bar(
+            Adw.HeaderBar(show_title=False, decoration_layout=":close")
+        )
+
+        return toolbar_view
+
+    def build_heading(self):
+        title = Gtk.Label(label="Welcome to Scirocco", wrap=True)
+        title.add_css_class("title-1")
+
+        description = Gtk.Label(
+            label="Debian Stable with Niri and Dux Shell, ready to use.",
+            wrap=True,
+        )
+        description.add_css_class("dim-label")
+
+        heading = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        heading.append(title)
+        heading.append(description)
+
+        return heading
+
+    def build_start_group(self):
+        group = Adw.PreferencesGroup(title="Start here")
+
+        for title, subtitle, icon, command in SHELL_ACTIONS:
+            row = self.build_row(title, subtitle, icon, "go-next-symbolic")
+            row.connect("activated", self.on_shell_action, command)
+            group.add(row)
+
+        group.add(self.build_link_row(*GUIDE_LINK))
+
+        return group
+
+    def build_link_group(self, title, links):
+        group = Adw.PreferencesGroup(title=title)
+
+        for link in links:
+            group.add(self.build_link_row(*link))
+
+        return group
+
+    def build_link_row(self, title, subtitle, icon, url):
+        row = self.build_row(title, subtitle, icon, "adw-external-link-symbolic")
+        row.set_tooltip_text(url)
+        row.connect("activated", self.on_link, url)
+
+        return row
+
+    def build_row(self, title, subtitle, icon, suffix_icon):
+        image = Gtk.Image(icon_name=icon)
+        image.add_css_class("project-icon")
+
+        row = Adw.ActionRow(title=title, subtitle=subtitle, activatable=True)
+        row.add_prefix(image)
+        row.add_suffix(Gtk.Image(icon_name=suffix_icon))
+
+        return row
+
+    def on_mode_changed(self, style_manager, _property=None):
+        mode = "dark" if style_manager.get_dark() else "light"
+
+        with open(THEME_FILE, encoding="utf-8") as theme_file:
+            colors = json.load(theme_file)[mode]
+
+        self.style_provider.load_from_string(STYLE.format(**colors))
+        self.banner.set_filename(BANNER_FILE.format(mode=mode))
+
+    def on_shell_action(self, _row, command):
+        try:
+            process = Gio.Subprocess.new(
+                ["dms", "ipc", "call", *command],
+                Gio.SubprocessFlags.STDOUT_SILENCE,
+            )
+        except GLib.Error:
+            self.show_error("Dux Shell is not installed")
+            return
+
+        process.wait_check_async(None, self.on_shell_action_done)
+
+    def on_shell_action_done(self, process, result):
+        try:
+            process.wait_check_finish(result)
+        except GLib.Error:
+            self.show_error("Dux Shell is not running")
+
+    def on_link(self, _row, url):
+        Gtk.UriLauncher(uri=url).launch(self, None, self.on_link_done)
+
+    def on_link_done(self, launcher, result):
+        try:
+            launcher.launch_finish(result)
+        except GLib.Error:
+            self.show_error(f"Could not open {launcher.get_uri()}")
+
+    def show_error(self, message):
+        self.toasts.add_toast(Adw.Toast(title=message))
+
+
+class WelcomeApplication(Adw.Application):
+    def __init__(self):
+        super().__init__(application_id=APP_ID)
+
+    def do_activate(self):
+        window = self.get_active_window() or WelcomeWindow(self)
+        window.present()
+
+
+if __name__ == "__main__":
+    sys.exit(WelcomeApplication().run(sys.argv))

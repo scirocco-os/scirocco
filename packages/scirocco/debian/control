@@ -30,6 +30,7 @@ Recommends:
  scirocco-firmware,
  scirocco-settings,
  scirocco-branding,
+ scirocco-welcome,
  xwayland,
  dux-edit,
  dux-icons,
@@ -141,6 +142,22 @@ Description: Scirocco system identity
  Identifies the system as Scirocco in os-release, keeping ID=debian, and
  provides the Scirocco logo, wallpapers, Dux Shell theme, fastfetch logo and
  GRUB and Plymouth themes.
+
+Package: scirocco-welcome
+Architecture: all
+Depends:
+ dms,
+ gir1.2-adw-1,
+ gir1.2-gtk-4.0,
+ python3,
+ python3-gi,
+ scirocco-branding,
+ ${misc:Depends},
+Description: Scirocco welcome and help window
+ Opens at the first login of each user, and from the launcher as Scirocco
+ Help. Links to the keyboard shortcuts and welcome of Dux Shell, to the
+ guides of Scirocco, Debian, Niri and Dux Shell, and to the community. It
+ changes no settings and installs nothing.
 
 Package: scirocco-live
 Architecture: all

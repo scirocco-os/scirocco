@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Scirocco Help
+GenericName=Welcome and Help
+Comment=Shortcuts, guides and community links for Scirocco
+Exec=/usr/libexec/scirocco-welcome/scirocco-welcome
+Icon=scirocco-logo
+Terminal=false
+Categories=GTK;System;Documentation;
+Keywords=welcome;help;support;guide;shortcuts;niri;debian;
+StartupNotify=true

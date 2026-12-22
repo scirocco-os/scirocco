@@ -1,6 +1,5 @@
 settings/scirocco-dms-setup.service usr/lib/systemd/user/
 settings/scirocco-dms-look.service usr/lib/systemd/user/
-settings/scirocco-dms-welcome.service usr/lib/systemd/user/
 settings/scirocco-dms-look usr/libexec/scirocco-settings/
 settings/dms/* usr/share/scirocco-settings/dms/
 settings/greeter/* usr/share/scirocco-settings/greeter/

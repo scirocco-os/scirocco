@@ -1,0 +1,13 @@
+[Unit]
+Description=Scirocco welcome at the first login
+ConditionPathExists=%S/scirocco/welcome
+After=dms.service
+PartOf=graphical-session.target
+
+[Service]
+Type=exec
+ExecStartPre=/usr/bin/rm %S/scirocco/welcome
+ExecStart=/usr/libexec/scirocco-welcome/scirocco-welcome
+
+[Install]
+WantedBy=dms.service
