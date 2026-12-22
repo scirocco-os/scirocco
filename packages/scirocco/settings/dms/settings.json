@@ -3,8 +3,6 @@
   "currentThemeCategory": "custom",
   "customThemeFile": "/usr/share/scirocco/dms/theme.json",
   "iconThemeDark": "dux-icons",
-  "iconAppStyle": "tinted",
-  "iconFileStyle": "standard",
   "matugenTemplateAlacritty": false,
   "updaterCheckOnStart": true,
   "updaterNotify": true,
