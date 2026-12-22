@@ -3,18 +3,28 @@ name: Release
 on:
   push:
     tags: ['v*']
+  # Builds the ISOs as artifacts, without a release.
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   iso:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - architecture: amd64
+            runner: ubuntu-latest
+          - architecture: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v5
 
       # Git tags cannot hold "~": v13.0-alpha1 stands for 13.0~alpha1.
       - name: Check the tag against debian/changelog
+        if: github.ref_type == 'tag'
         run: |
           version="$(sed -n '1s/^[^(]*(\([^)]*\)).*/\1/p' packages/scirocco/debian/changelog)"
           expected_tag="v$(echo "${version}" | tr '~' '-')"
@@ -33,18 +43,43 @@ jobs:
       - name: Build the ISO
         run: ./iso/build.sh
 
-      - name: Name the ISO and write its checksum
+      - name: Name the ISO
+        env:
+          ARCHITECTURE: ${{ matrix.architecture }}
         run: |
-          iso="scirocco-${GITHUB_REF_NAME#v}-amd64.iso"
           mkdir release
-          mv iso/out/scirocco-amd64.hybrid.iso "release/${iso}"
-          cd release
-          sha256sum "${iso}" > SHA256SUMS
+          mv "iso/out/scirocco-${ARCHITECTURE}.hybrid.iso" \
+            "release/scirocco-${GITHUB_REF_NAME#v}-${ARCHITECTURE}.iso"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: iso-${{ matrix.architecture }}
+          path: release/*.iso
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: iso
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Write the checksums
+        working-directory: release
+        run: sha256sum ./*.iso | sed 's|\./||' > SHA256SUMS
 
       # Draft: notes and publishing are manual.
       - name: Create the draft release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           prerelease_flag=()
           if [[ "${GITHUB_REF_NAME}" == *-* ]]; then
