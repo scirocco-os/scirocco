@@ -24,3 +24,6 @@ execute_after_dh_install:
 	sed -i 's/@VERSION@/$(subst ~,-,$(DEB_VERSION_UPSTREAM))/' \
 		debian/scirocco-branding/usr/lib/os-release \
 		debian/scirocco-live/usr/share/scirocco-live/calamares/branding/scirocco/branding.desc
+	# Only alphas, betas and release candidates have a tilde in the version.
+	$(if $(findstring ~,$(DEB_VERSION_UPSTREAM)),,sed -i '/^RELEASE_TYPE=/d' \
+		debian/scirocco-branding/usr/lib/os-release)
