@@ -20,6 +20,7 @@ override_dh_auto_clean:
 	rm -rf build
 
 execute_after_dh_install:
-	sed -i 's/@VERSION@/$(DEB_VERSION_UPSTREAM)/' \
+	# As in the names of the tag and of the ISO.
+	sed -i 's/@VERSION@/$(subst ~,-,$(DEB_VERSION_UPSTREAM))/' \
 		debian/scirocco-branding/usr/lib/os-release \
 		debian/scirocco-live/usr/share/scirocco-live/calamares/branding/scirocco/branding.desc

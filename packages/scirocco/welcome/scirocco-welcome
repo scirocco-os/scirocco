@@ -139,8 +139,11 @@ class WelcomeWindow(Adw.ApplicationWindow):
         )
 
         groups.append(self.build_heading())
+        community = self.build_link_group(_("Community"), COMMUNITY_LINKS)
+        community.set_header_suffix(self.build_version())
+
         groups.append(columns)
-        groups.append(self.build_link_group(_("Community"), COMMUNITY_LINKS))
+        groups.append(community)
 
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         page.append(self.banner)
@@ -176,6 +179,12 @@ class WelcomeWindow(Adw.ApplicationWindow):
         return heading
 
     def build_start_group(self):
+    def build_version(self):
+        version = Gtk.Label(label=GLib.get_os_info("PRETTY_NAME"))
+        version.add_css_class("dim-label")
+
+        return version
+
         group = Adw.PreferencesGroup(title=_("Start here"))
 
         for title, subtitle, icon, command in SHELL_ACTIONS:
