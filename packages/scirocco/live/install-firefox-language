@@ -1,11 +1,18 @@
 #!/bin/sh
 
-# Adds the Firefox translation for the language of the installed system, whose
-# root is the first argument. Without a network Firefox stays in English.
+# Downloads the package lists of the final sources, then the Firefox translation
+# for the language of the installed system, whose root is the first argument.
+# Without a network Firefox stays in English.
 
 set -e
 
 root="$1"
+
+export DEBIAN_FRONTEND=noninteractive
+
+# The indices of the source packages, ten times the rest, can wait.
+chroot "${root}" apt-get update \
+	-o Acquire::IndexTargets::deb-src::Sources::DefaultEnabled=false
 
 # it_IT.UTF-8 becomes it-it, as in the Debian package names.
 locale="$(sed -n 's/^LANG="\{0,1\}\([^".@]*\).*/\1/p' "${root}/etc/default/locale" | tr '_[:upper:]' '-[:lower:]')"
@@ -14,9 +21,6 @@ language="${locale%%-*}"
 if [ "${locale}" = en-us ]; then
 	exit 0
 fi
-
-export DEBIAN_FRONTEND=noninteractive
-chroot "${root}" apt-get update
 
 # Some languages exist by country only: pt-br, or es-es for the other es-*.
 for name in "${locale}" "${language}" "${language}-${language}"; do
