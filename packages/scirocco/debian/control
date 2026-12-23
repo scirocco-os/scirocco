@@ -184,6 +184,7 @@ Depends:
  calamares,
  calamares-settings-debian,
  qml6-module-qtquick,
+ qml6-module-qtquick-controls,
  sudo,
  x11-xserver-utils,
  ${misc:Depends},
