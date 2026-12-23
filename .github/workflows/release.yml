@@ -20,18 +20,11 @@ jobs:
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      # Git tags cannot hold "~": v13.0-alpha1 stands for 13.0~alpha1.
       - name: Check the tag against debian/changelog
         if: github.ref_type == 'tag'
-        run: |
-          version="$(sed -n '1s/^[^(]*(\([^)]*\)).*/\1/p' packages/scirocco/debian/changelog)"
-          expected_tag="v$(echo "${version}" | tr '~' '-')"
-          if [ "${GITHUB_REF_NAME}" != "${expected_tag}" ]; then
-            echo "Tag ${GITHUB_REF_NAME} does not match debian/changelog (${expected_tag})." >&2
-            exit 1
-          fi
+        run: ./.github/check-tag
 
       # live-build needs more room than the runner leaves free.
       - name: Free disk space

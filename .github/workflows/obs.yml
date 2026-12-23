@@ -15,24 +15,21 @@ jobs:
     runs-on: ubuntu-latest
     container: debian:trixie
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Install tools
         run: |
           apt-get update
           apt-get install --yes --no-install-recommends build-essential ca-certificates debhelper git osc
 
+      - name: Check the tag against debian/changelog
+        if: github.ref_type == 'tag'
+        run: ./.github/check-tag
+
       # Release tags go to the main project, other pushes to :dev with a +ci version.
       - name: Choose the OBS project
         run: |
           if [ "${GITHUB_REF_TYPE}" = tag ]; then
-            # Git tags cannot hold "~": v13.0-alpha1 stands for 13.0~alpha1.
-            version="$(dpkg-parsechangelog --file packages/scirocco/debian/changelog --show-field Version)"
-            expected_tag="v$(echo "${version}" | tr '~' '-')"
-            if [ "${GITHUB_REF_NAME}" != "${expected_tag}" ]; then
-              echo "Tag ${GITHUB_REF_NAME} does not match debian/changelog (${expected_tag})." >&2
-              exit 1
-            fi
             echo "OBS_PROJECT=home:scirocco-os" >> "${GITHUB_ENV}"
           else
             sed -i "1s/(\([^)]*\))/(\1+ci${GITHUB_RUN_NUMBER})/" packages/scirocco/debian/changelog

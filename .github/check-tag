@@ -1,0 +1,14 @@
+#!/bin/sh
+
+# Fails when the pushed tag is not the version in debian/changelog. Git tags
+# cannot hold "~": v13.0-alpha1 stands for 13.0~alpha1.
+
+set -e
+
+version="$(sed -n '1s/^[^(]*(\([^)]*\)).*/\1/p' packages/scirocco/debian/changelog)"
+expected_tag="v$(echo "${version}" | tr '~' '-')"
+
+if [ "${GITHUB_REF_NAME}" != "${expected_tag}" ]; then
+	echo "Tag ${GITHUB_REF_NAME} does not match debian/changelog (${expected_tag})." >&2
+	exit 1
+fi
