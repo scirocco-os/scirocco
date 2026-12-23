@@ -2,6 +2,11 @@
 
 set -e
 
+# First: update-grub reads os-release.
+if [ "$1" = remove ] || [ "$1" = abort-install ] || [ "$1" = disappear ]; then
+	dpkg-divert --package scirocco-branding --remove --rename /usr/lib/os-release
+fi
+
 if [ "$1" = remove ]; then
 	if command -v plymouth-set-default-theme > /dev/null \
 		&& [ "$(plymouth-set-default-theme)" = scirocco ]; then
@@ -13,10 +18,6 @@ if [ "$1" = remove ]; then
 	if command -v update-grub > /dev/null && [ -e /boot/grub/grub.cfg ]; then
 		update-grub
 	fi
-fi
-
-if [ "$1" = remove ] || [ "$1" = abort-install ] || [ "$1" = disappear ]; then
-	dpkg-divert --package scirocco-branding --remove --rename /usr/lib/os-release
 fi
 
 #DEBHELPER#
