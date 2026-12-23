@@ -9,10 +9,12 @@ override_dh_auto_build:
 	./render-artwork
 	./build-translations
 	# The live session starts in light mode like the installer, pins the
-	# installer and hides the niri reload toasts.
+	# installer, hides the niri reload toasts and stays silent about updates.
 	mkdir -p build/live
 	jq '.isLightMode = true | .wallpaperPath = .wallpaperPathLight | .dockPins.dock |= ["calamares-install-debian"] + . | .showConfigReloadToast = false' \
 		settings/dms/session.json > build/live/session.json
+	jq '.updaterCheckOnStart = false | .updaterNotify = false' \
+		settings/dms/settings.json > build/live/settings.json
 
 override_dh_auto_clean:
 	rm -rf build

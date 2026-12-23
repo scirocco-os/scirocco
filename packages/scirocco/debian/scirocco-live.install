@@ -7,7 +7,7 @@ live/calamares-install-debian.desktop usr/share/applications/
 live/calamares usr/share/scirocco-live/
 live/calamares-branding/* usr/share/scirocco-live/calamares/branding/scirocco/
 build/calamares/* usr/share/scirocco-live/calamares/branding/scirocco/
-build/live/session.json etc/scirocco/dms/
+build/live/*.json etc/scirocco/dms/
 live/bin/setxkbmap usr/libexec/scirocco-live/bin/
 live/niri/live.kdl usr/share/scirocco-live/niri/
 live/niri/scirocco-niri-live usr/libexec/scirocco-live/
