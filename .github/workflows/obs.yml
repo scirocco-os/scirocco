@@ -10,9 +10,6 @@ on:
 
 concurrency: obs
 
-env:
-  OBS_PACKAGE: scirocco
-
 jobs:
   upload:
     runs-on: ubuntu-latest
@@ -26,22 +23,20 @@ jobs:
           apt-get install --yes --no-install-recommends build-essential ca-certificates debhelper git osc
 
       # Release tags go to the main project, other pushes to :dev with a +ci version.
-      # Alpha 6 and earlier still update from home:kasui92:scirocco.
-      - name: Choose the OBS projects
-        working-directory: packages/scirocco
+      - name: Choose the OBS project
         run: |
           if [ "${GITHUB_REF_TYPE}" = tag ]; then
             # Git tags cannot hold "~": v13.0-alpha1 stands for 13.0~alpha1.
-            version="$(dpkg-parsechangelog --show-field Version)"
+            version="$(dpkg-parsechangelog --file packages/scirocco/debian/changelog --show-field Version)"
             expected_tag="v$(echo "${version}" | tr '~' '-')"
             if [ "${GITHUB_REF_NAME}" != "${expected_tag}" ]; then
               echo "Tag ${GITHUB_REF_NAME} does not match debian/changelog (${expected_tag})." >&2
               exit 1
             fi
-            echo "OBS_PROJECTS=home:scirocco-os home:kasui92:scirocco" >> "${GITHUB_ENV}"
+            echo "OBS_PROJECT=home:scirocco-os" >> "${GITHUB_ENV}"
           else
-            sed -i "1s/(\([^)]*\))/(\1+ci${GITHUB_RUN_NUMBER})/" debian/changelog
-            echo "OBS_PROJECTS=home:scirocco-os:dev" >> "${GITHUB_ENV}"
+            sed -i "1s/(\([^)]*\))/(\1+ci${GITHUB_RUN_NUMBER})/" packages/scirocco/debian/changelog
+            echo "OBS_PROJECT=home:scirocco-os:dev" >> "${GITHUB_ENV}"
           fi
 
       - name: Build the source package
@@ -63,34 +58,16 @@ jobs:
         run: |
           dsc="$(basename packages/scirocco_*.dsc)"
 
-          upload() {
-            project="$1"
+          osc checkout --output-dir obs "${OBS_PROJECT}" scirocco
 
-            if ! osc meta pkg "${project}" "${OBS_PACKAGE}" > /dev/null 2>&1; then
-              printf '<package name="%s" project="%s"><title>%s</title><description/></package>\n' \
-                "${OBS_PACKAGE}" "${project}" "${OBS_PACKAGE}" \
-                | osc meta pkg "${project}" "${OBS_PACKAGE}" --file -
-            fi
+          if [ -e "obs/${dsc}" ]; then
+            echo "${dsc} is already in ${OBS_PROJECT}."
+            exit 0
+          fi
 
-            checkout="obs/${project}"
-            osc checkout --output-dir "${checkout}" "${project}" "${OBS_PACKAGE}"
+          rm -f obs/*.dsc obs/*.tar.xz
+          cp packages/scirocco_*.dsc packages/scirocco_*.tar.xz obs/
 
-            if [ -e "${checkout}/${dsc}" ]; then
-              echo "${dsc} is already in ${project}."
-              return
-            fi
-
-            rm -f "${checkout}"/*.dsc "${checkout}"/*.tar.xz
-            cp packages/scirocco_*.dsc packages/scirocco_*.tar.xz "${checkout}/"
-
-            (
-              cd "${checkout}"
-              osc addremove
-              osc commit --message "${dsc%.dsc} from ${GITHUB_SHA}"
-            )
-          }
-
-          mkdir -p obs
-          for project in ${OBS_PROJECTS}; do
-            upload "${project}"
-          done
+          cd obs
+          osc addremove
+          osc commit --message "${dsc%.dsc} from ${GITHUB_SHA}"
