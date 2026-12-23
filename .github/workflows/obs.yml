@@ -8,6 +8,9 @@ on:
       - packages/scirocco/**
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency: obs
 
 jobs:
