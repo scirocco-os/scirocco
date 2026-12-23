@@ -1,6 +1,8 @@
 # Build time only. Blocks unwanted Recommends: GNOME Shell, gdm3 and Budgie
-# (GNOME portal), systemsettings (Calamares), fuzzel (niri).
-Package: gdm3 gnome-shell budgie-desktop systemsettings fuzzel
+# (GNOME portal), systemsettings (Calamares), fuzzel (niri), gnome-sushi
+# (nautilus, brings WebKit), yelp (gnome-calculator, same), yt-dlp (celluloid,
+# too old in stable to work), lynx (cups-filters), pocketsphinx-en-us (ffmpeg).
+Package: gdm3 gnome-shell budgie-desktop systemsettings fuzzel gnome-sushi yelp yt-dlp lynx pocketsphinx-en-us
 Pin: release *
 Pin-Priority: -1
 
