@@ -76,7 +76,7 @@ Rectangle {
             height: 16
             radius: 4
             color: restart.checked ? "#ea9d34" : "#fffaf3"
-            border.color: restart.checked || restart.visualFocus ? "#ea9d34" : "#797593"
+            border.color: restart.checked || restart.visualFocus ? "#ea9d34" : "#6e6a86"
 
             Image {
                 visible: restart.checked
