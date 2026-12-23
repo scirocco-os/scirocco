@@ -1,3 +1,14 @@
+scirocco (13.0~alpha8) trixie; urgency=medium
+
+  * The Scirocco welcome follows the system language, with translations in
+    Brazilian Portuguese, French, German, Italian and Spanish.
+  * The installer adds the Firefox translation of the chosen language.
+  * The steps at the top of the installer follow the chosen language.
+  * scirocco-firmware recommends the firmware for the sound of recent Intel
+    laptops, Cirrus Logic amplifiers and Broadcom Wi-Fi.
+
+ -- Luca Pattocchio <info@lucapattocchio.dev>  Wed, 23 Dec 2026 02:12:21 +0100
+
 scirocco (13.0~alpha7) trixie; urgency=medium
 
   * The Scirocco packages move to the scirocco-os project on the openSUSE
