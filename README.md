@@ -48,7 +48,7 @@ of them:
 - [Dux Labs](https://duxlabs.dev), for Dux Shell, Dux Greeter, Dux Edit,
   Dux Calendar and their Debian packages.
 - [Calamares](https://calamares.io), the installer.
-- [GNOME](https://www.gnome.org), for Files, Papers and Loupe.
+- [GNOME](https://www.gnome.org), for Files and the other GNOME apps.
 - [openSUSE Build Service](https://build.opensuse.org), which builds and hosts
   the Scirocco packages.
 - [Rosé Pine](https://rosepinetheme.com), the palette behind the Scirocco
