@@ -1,6 +1,7 @@
 live/scirocco.conf etc/live/config.conf.d/
 live/0105-scirocco-greetd usr/lib/live/config/
 live/install-scirocco usr/libexec/scirocco-live/
+live/install-firefox-language usr/libexec/scirocco-live/
 live/calamares-install-debian.desktop usr/share/applications/
 live/calamares usr/share/scirocco-live/
 live/calamares-branding/* usr/share/scirocco-live/calamares/branding/scirocco/
