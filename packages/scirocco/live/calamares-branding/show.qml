@@ -12,6 +12,6 @@ Rectangle {
         mipmap: true
         anchors.centerIn: parent
         // The same place as on the first and last pages.
-        anchors.verticalCenterOffset: 26
+        anchors.verticalCenterOffset: 66
     }
 }

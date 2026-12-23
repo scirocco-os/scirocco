@@ -51,7 +51,7 @@ Rectangle {
         mipmap: true
         anchors.top: message.bottom
         anchors.bottom: restart.top
-        anchors.bottomMargin: 48
+        anchors.bottomMargin: 8
         anchors.horizontalCenter: parent.horizontalCenter
     }
 
