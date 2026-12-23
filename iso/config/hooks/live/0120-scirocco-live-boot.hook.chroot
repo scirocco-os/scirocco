@@ -1,0 +1,10 @@
+#!/bin/sh
+
+set -e
+
+# Prepares what every live boot would otherwise redo from the stick: the locale
+# of live-config and, with the marks of an up-to-date system, the library cache.
+sed -i 's/^# \(en_US.UTF-8 UTF-8\)$/\1/' /etc/locale.gen
+locale-gen
+
+/usr/lib/systemd/systemd-update-done

@@ -26,11 +26,13 @@ lb config noauto \
 	--archive-areas "main contrib non-free non-free-firmware" \
 	--security true \
 	--updates true \
+	--apt-source-archives false \
 	--debootstrap-options "--include=ca-certificates" \
 	--linux-flavours "${architecture}" \
 	--firmware-chroot false \
 	--firmware-binary false \
 	--binary-images iso-hybrid \
+	--chroot-squashfs-compression-type zstd \
 	--bootloaders "${bootloaders}" \
 	--uefi-secure-boot enable \
 	--image-name scirocco \
