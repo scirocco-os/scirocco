@@ -26,7 +26,8 @@ Rectangle {
                 Text {
                     id: label
                     anchors.centerIn: parent
-                    text: display
+                    // The model does not announce a language change, the button label does.
+                    text: ViewManager.nextLabel && ViewManager.data(ViewManager.index(index, 0))
                     color: parent.current ? "#191724" : (parent.done ? "#575279" : "#9893a5")
                 }
             }
