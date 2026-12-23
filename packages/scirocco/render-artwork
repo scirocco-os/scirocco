@@ -45,8 +45,12 @@ render_banner() {
 render_banner scirocco-torre-pali-dark.svg banner-dark.png
 render_banner scirocco-torre-pali-dawn.svg banner-light.png
 
-# The installer images, in the Rosé Pine Dawn colors.
-sed -e "s/#ebbcba/#d7827e/g" -e "s/#f6c177/#ea9d34/g" -e "s/#eb6f92/#b4637a/g" "${logo}" |
-	rsvg-convert --width 128 --output "${out}/calamares/scirocco-logo.png"
-rsvg-convert --width 960 --height 540 --output "${out}/calamares/welcome.png" \
-	branding/wallpapers/scirocco-torre-pali-dawn.svg
+# The installer images, in the Rosé Pine Dawn colors, at twice their size on
+# screen. Calamares fits the welcome image to the page width: the empty sides
+# keep the logo as large as on the other pages.
+sed -e "s/#ebbcba/#d7827e/g" -e "s/#f6c177/#ea9d34/g" -e "s/#eb6f92/#b4637a/g" "${logo}" \
+	> "${out}/calamares/logo.svg"
+rsvg-convert --width 320 --output "${out}/calamares/scirocco-logo.png" "${out}/calamares/logo.svg"
+rsvg-convert --width 320 --height 320 --page-width 1290 --page-height 320 --left 485 \
+	--output "${out}/calamares/welcome.png" "${out}/calamares/logo.svg"
+rm "${out}/calamares/logo.svg"

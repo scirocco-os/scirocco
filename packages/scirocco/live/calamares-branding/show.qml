@@ -1,4 +1,4 @@
-import QtQuick 2.0;
+import QtQuick;
 import calamares.slideshow 1.0;
 
 Presentation {
@@ -13,10 +13,13 @@ Presentation {
     Slide {
         Image {
             source: "scirocco-logo.png"
-            width: 96
-            height: 96
+            width: 160
+            height: 160
             fillMode: Image.PreserveAspectFit
+            mipmap: true
             anchors.centerIn: parent
+            // The same place as on the first and last pages.
+            anchors.verticalCenterOffset: 26
         }
     }
 }

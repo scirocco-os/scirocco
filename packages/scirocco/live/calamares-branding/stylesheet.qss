@@ -66,6 +66,11 @@ QComboBox QAbstractItemView {
     padding: 4px;
 }
 
+/* The installation page holds the logo and the log in two hidden tabs. */
+QTabWidget::pane {
+    border: none;
+}
+
 QHeaderView::section {
     background-color: #f2e9e1;
     color: #797593;
