@@ -1,3 +1,20 @@
+scirocco (13.0~alpha9) trixie; urgency=medium
+
+  * Installed systems start also when the firmware loses its boot entry, with
+    Secure Boot too.
+  * The disk password works with the keys typed in the installer, whatever the
+    keyboard layout.
+  * The installer no longer waits for a slow network to install the boot
+    loader, and leaves the package lists up to date.
+  * The installer detects the time zone and has new first and last pages.
+  * Calculator, Disks and thumbnails for videos, HEIC, AVIF and WebP pictures.
+  * Scirocco Help shows the installed version.
+  * GNOME apps use a yellow accent and the secondary text of the light theme is
+    easier to read.
+  * The live session starts sooner and stays silent about updates.
+
+ -- Luca Pattocchio <info@lucapattocchio.dev>  Wed, 23 Dec 2026 20:27:04 +0100
+
 scirocco (13.0~alpha8) trixie; urgency=medium
 
   * The Scirocco welcome follows the system language, with translations in
