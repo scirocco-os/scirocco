@@ -1,0 +1,114 @@
+# French translation of the Scirocco welcome.
+# This file is distributed under the same license as Scirocco.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: scirocco-welcome\n"
+"Report-Msgid-Bugs-To: https://github.com/scirocco-os/scirocco/issues\n"
+"POT-Creation-Date: 2026-12-22 18:11+0100\n"
+"PO-Revision-Date: 2026-12-22 18:11+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: scirocco-welcome
+msgid "Keyboard shortcuts"
+msgstr "Raccourcis clavier"
+
+#: scirocco-welcome
+msgid "Open apps and move between windows"
+msgstr "Ouvrir des applications et passer d'une fenêtre à l'autre"
+
+#: scirocco-welcome
+msgid "Personalize"
+msgstr "Personnaliser"
+
+#: scirocco-welcome
+msgid "Theme, wallpaper, bar and dock"
+msgstr "Thème, fond d'écran, barre et dock"
+
+#: scirocco-welcome
+msgid "Guide"
+msgstr "Guide"
+
+#: scirocco-welcome
+msgid "First steps, software and updates"
+msgstr "Premiers pas, logiciels et mises à jour"
+
+#: scirocco-welcome
+msgid "Packages, updates and security"
+msgstr "Paquets, mises à jour et sécurité"
+
+#: scirocco-welcome
+msgid "Windows side by side on a scrolling strip"
+msgstr "Des fenêtres côte à côte sur une bande défilante"
+
+#: scirocco-welcome
+msgid "Bar, launcher, dock and settings"
+msgstr "Barre, lanceur, dock et paramètres"
+
+#: scirocco-welcome
+msgid "Discussions"
+msgstr "Discussions"
+
+#: scirocco-welcome
+msgid "Ask a question or share an idea"
+msgstr "Poser une question ou partager une idée"
+
+#: scirocco-welcome
+msgid "Report a problem"
+msgstr "Signaler un problème"
+
+#: scirocco-welcome
+msgid "Tell us what does not work"
+msgstr "Dites-nous ce qui ne fonctionne pas"
+
+#: scirocco-welcome org.sciroccoos.Welcome.desktop
+msgid "Scirocco Help"
+msgstr "Aide de Scirocco"
+
+#: scirocco-welcome
+msgid "What Scirocco is made of"
+msgstr "De quoi Scirocco est fait"
+
+#: scirocco-welcome
+msgid "Community"
+msgstr "Communauté"
+
+#: scirocco-welcome
+msgid "Welcome to Scirocco"
+msgstr "Bienvenue dans Scirocco"
+
+#: scirocco-welcome
+msgid "Debian Stable with Niri and Dux Shell, ready to use."
+msgstr "Debian Stable avec Niri et Dux Shell, prêt à l'emploi."
+
+#: scirocco-welcome
+msgid "Start here"
+msgstr "Pour commencer"
+
+#: scirocco-welcome
+msgid "Dux Shell is not running"
+msgstr "Dux Shell n'est pas en cours d'exécution"
+
+#: scirocco-welcome
+#, python-brace-format
+msgid "Could not open {address}"
+msgstr "Impossible d'ouvrir {address}"
+
+#: org.sciroccoos.Welcome.desktop
+msgid "Welcome and Help"
+msgstr "Bienvenue et aide"
+
+#: org.sciroccoos.Welcome.desktop
+msgid "Shortcuts, guides and community links for Scirocco"
+msgstr "Raccourcis, guides et liens vers la communauté de Scirocco"
+
+#. Keep the semicolons, the last one included.
+#: org.sciroccoos.Welcome.desktop
+msgid "welcome;help;support;guide;shortcuts;niri;debian;"
+msgstr "bienvenue;aide;assistance;guide;raccourcis;niri;debian;"

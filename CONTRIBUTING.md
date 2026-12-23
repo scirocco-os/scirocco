@@ -13,6 +13,7 @@ or a Debian package to its own project.
 
 The translations are in [`packages/scirocco/welcome/po`](packages/scirocco/welcome/po),
 one `.po` file per language. Missing languages and texts stay in English.
+Corrections to the existing ones are as welcome as new languages.
 
 To add a language, copy `scirocco-welcome.pot` to a file named after its code,
 such as `fr.po` or `pt_BR.po`, and set `Language` in its header to the same
