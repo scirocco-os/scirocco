@@ -1,0 +1,20 @@
+#!/bin/sh
+
+# Installs GRUB also at the path that firmware starts without a boot entry, as
+# after a reset. The debconf answer makes GRUB updates cover it too. The root of
+# the installed system is the first argument.
+
+set -e
+
+root="$1"
+
+if [ ! -d /sys/firmware/efi ]; then
+	exit 0
+fi
+
+package="grub-efi-$(dpkg --print-architecture)"
+
+echo "${package} grub2/force_efi_extra_removable boolean true" |
+	chroot "${root}" debconf-set-selections
+
+chroot "${root}" dpkg-reconfigure --frontend noninteractive "${package}"
