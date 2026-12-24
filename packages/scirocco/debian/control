@@ -154,7 +154,8 @@ Description: Scirocco defaults for Niri, Dux Shell and Dux Greeter
  change.
  .
  Also gives Alacritty the Rosé Pine terminal colors and lets the Dux Shell
- updater wait for automatic updates.
+ updater wait for automatic updates and install the new packages an update
+ needs.
 
 Package: scirocco-branding
 Architecture: all
