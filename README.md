@@ -7,8 +7,8 @@
 <p align="center">A modern desktop on solid ground.</p>
 
 > [!WARNING]
-> Scirocco is in alpha. Until the final release it is not ready for production
-> use: expect bugs and changes that may need a reinstall. Previews are on the
+> Scirocco is a release candidate. Until the final release it is not ready for
+> production use: expect bugs. Previews are on the
 > [releases page](https://github.com/scirocco-os/scirocco/releases).
 
 Scirocco is a derivative of Debian 13 (Trixie) stable that boots into the

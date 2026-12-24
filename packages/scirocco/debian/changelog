@@ -1,3 +1,14 @@
+scirocco (13.0~rc1) trixie; urgency=medium
+
+  * The Dux Shell updater also installs the updates that need a new package.
+  * Removing the Scirocco packages no longer stops halfway, and also takes the
+    name and the logo out of the boot.
+  * fastfetch shows a larger logo.
+  * os-release declares a development release until 13.0 and links the Help
+    page.
+
+ -- Luca Pattocchio <info@lucapattocchio.dev>  Thu, 24 Dec 2026 16:52:13 +0100
+
 scirocco (13.0~alpha9) trixie; urgency=medium
 
   * Installed systems start also when the firmware loses its boot entry, with
