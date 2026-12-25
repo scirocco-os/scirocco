@@ -6,3 +6,4 @@ settings/greeter/* usr/share/scirocco-settings/greeter/
 settings/niri-mimeapps.list usr/share/applications/
 settings/90_scirocco-settings.gschema.override usr/share/glib-2.0/schemas/
 settings/52scirocco etc/apt/apt.conf.d/
+settings/login-keyring.conf usr/lib/systemd/user/gnome-keyring-daemon.service.d/
