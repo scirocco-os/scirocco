@@ -38,9 +38,11 @@ and `.po` files.
 
 ## Changing the code
 
-- Scirocco uses only packages from Debian and Dux Labs, without patches.
-- The `scirocco-*` packages hold configuration and branding, and removing them
-  leaves a working Debian with Niri and Dux Shell.
+- Scirocco uses only packages from Debian and Dux Labs, without patches or
+  third-party plugins.
+- The `scirocco-*` packages hold configuration and branding. The only exceptions
+  are the help window and the scripts the system needs to work.
+- Removing them leaves a working Debian with Niri and Dux Shell.
 - For anything larger than a fix, open a discussion first.
 
 The [README](README.md#building-the-iso) explains how to build the packages and
