@@ -27,9 +27,14 @@ for frame in $(seq 1 30); do
 		| rsvg-convert --output "$(printf '%s/plymouth/throbber-%04d.png' "${out}" "${frame}")"
 done
 # Password and keyboard prompts of the two-step plugin.
-for image in bullet capslock entry keyboard keymap-render lock; do
+for image in bullet capslock keyboard keymap-render; do
 	cp "${spinner}/${image}.png" "${out}/plymouth/"
 done
+# The plugin draws the password field as two images side by side.
+rsvg-convert --page-width 35 --page-height 34 \
+	--output "${out}/plymouth/lock.png" branding/plymouth/entry.svg
+rsvg-convert --page-width 305 --page-height 34 --left=-35 \
+	--output "${out}/plymouth/entry.png" branding/plymouth/entry.svg
 
 for wallpaper in branding/wallpapers/*.svg; do
 	name="$(basename "${wallpaper}" .svg)"
