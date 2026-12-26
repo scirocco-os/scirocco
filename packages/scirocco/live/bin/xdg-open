@@ -1,0 +1,5 @@
+#!/bin/sh
+
+# The installer runs as root, where the browser would open a single page and
+# refuse the next ones. This opens them in the session of the user.
+exec systemd-run --user --machine="${SUDO_USER:?}@.host" --quiet --collect /usr/bin/xdg-open "$@"
