@@ -5,6 +5,18 @@
 # The stale live-build fstab breaks partitioning.
 sudo mv /etc/fstab /etc/fstab.orig.calamares
 
+# An MBR disk holds four primary partitions. Where three are taken, a separate
+# /boot would stop the installation halfway. Without it GRUB asks for the disk
+# password, so it has to be typed with the US layout, before the keyboard page.
+config=/usr/share/scirocco-live/calamares
+crowded_disks="$(lsblk --list --noheadings --output PKNAME \
+	--filter 'TYPE == "part" && PTTYPE == "dos" && PARTN <= 4' | uniq --count | awk '$1 > 2')"
+
+if [ -n "${crowded_disks}" ]; then
+	sudo sed -i '/^partitionLayout:/,$d' "${config}/modules/partition.conf"
+	sudo sed -i '/^- show:/,/^- exec:/ { /- keyboard$/d; s/- partition$/&\n  - keyboard/ }' "${config}/settings.conf"
+fi
+
 xhost +si:localuser:root
 sudo env DISPLAY="${DISPLAY}" \
 	PATH="/usr/libexec/scirocco-live/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
