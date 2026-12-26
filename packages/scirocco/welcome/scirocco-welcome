@@ -36,10 +36,10 @@ SHELL_ACTIONS = [
 ]
 
 GUIDE_LINK = (
-    _("Guide"),
+    _("User guide"),
     _("First steps, software and updates"),
     "help-browser-symbolic",
-    "https://sciroccoos.org/help/",
+    "https://sciroccoos.org/guide/",
 )
 
 PROJECT_LINKS = [

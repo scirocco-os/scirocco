@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: scirocco-welcome\n"
 "Report-Msgid-Bugs-To: https://github.com/scirocco-os/scirocco/issues\n"
-"POT-Creation-Date: 2026-12-22 18:11+0100\n"
+"POT-Creation-Date: 2026-12-26 09:12+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -34,7 +34,7 @@ msgid "Theme, wallpaper, bar and dock"
 msgstr ""
 
 #: scirocco-welcome
-msgid "Guide"
+msgid "User guide"
 msgstr ""
 
 #: scirocco-welcome

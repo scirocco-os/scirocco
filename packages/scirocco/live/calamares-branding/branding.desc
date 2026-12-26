@@ -12,7 +12,7 @@ strings:
     shortVersionedName: Scirocco 13
     bootloaderEntryName: Scirocco
     productUrl: https://sciroccoos.org
-    supportUrl: https://github.com/scirocco-os/scirocco
+    supportUrl: https://sciroccoos.org/guide/
     knownIssuesUrl: https://github.com/scirocco-os/scirocco/issues
     releaseNotesUrl: https://github.com/scirocco-os/scirocco/releases
 sidebar: qml,top

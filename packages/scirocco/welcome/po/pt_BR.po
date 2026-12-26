@@ -32,8 +32,8 @@ msgid "Theme, wallpaper, bar and dock"
 msgstr "Tema, papel de parede, barra e dock"
 
 #: scirocco-welcome
-msgid "Guide"
-msgstr "Guia"
+msgid "User guide"
+msgstr "Guia do usuário"
 
 #: scirocco-welcome
 msgid "First steps, software and updates"
