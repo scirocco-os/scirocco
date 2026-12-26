@@ -29,6 +29,22 @@ QLineEdit:focus, QComboBox:focus, QSpinBox:focus {
     border-color: #ea9d34;
 }
 
+/* Without a picture of their own the arrows are two black strokes. */
+QSpinBox::up-button, QSpinBox::down-button {
+    width: 0px;
+    border: none;
+}
+
+/* Taller than the main window, they would lose their buttons off a small screen. */
+#CreatePartitionDialog, #EditExistingPartitionDialog {
+    max-height: 600px;
+}
+
+/* The dialog leaves room for one line of this text, which takes two. */
+#CreatePartitionTableDialog #label {
+    min-height: 34px;
+}
+
 QListView, QTreeView, QTableView {
     outline: none;
 }

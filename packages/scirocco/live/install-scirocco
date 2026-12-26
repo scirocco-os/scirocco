@@ -17,8 +17,23 @@ if [ -n "${crowded_disks}" ]; then
 	sudo sed -i '/^- show:/,/^- exec:/ { /- keyboard$/d; s/- partition$/&\n  - keyboard/ }' "${config}/settings.conf"
 fi
 
+# XWayland can report a wrong zoom to the window, which is 1024x620 plus 4 of
+# borders. On a small screen it has to shrink to fit below the bar, 50 with its
+# margins. Below 1 Qt skips some redraws.
+scale="$(niri msg --json focused-output | python3 -c '
+import json
+import sys
+
+screen = json.load(sys.stdin)["logical"]
+zoom = screen["scale"]
+fit = min(screen["width"] / 1024, (screen["height"] - 50) / 624)
+print(min(max(1, zoom), zoom * fit))
+')"
+
 xhost +si:localuser:root
 sudo env DISPLAY="${DISPLAY}" \
+	QT_FONT_DPI=96 \
+	QT_SCALE_FACTOR="${scale}" \
 	PATH="/usr/libexec/scirocco-live/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
 	XDG_CONFIG_DIRS=/usr/share/scirocco-live \
 	XDG_DATA_DIRS=/usr/share/scirocco-live:/usr/share \
