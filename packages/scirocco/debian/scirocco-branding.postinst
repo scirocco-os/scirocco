@@ -10,6 +10,10 @@ if [ "$1" = configure ]; then
 			update-initramfs -u
 		fi
 	fi
+	# GRUB cannot read /usr on an encrypted disk.
+	mkdir -p /boot/grub/themes
+	rm -rf /boot/grub/themes/scirocco
+	cp -R /usr/share/grub/themes/scirocco /boot/grub/themes/
 	if command -v update-grub > /dev/null && [ -e /boot/grub/grub.cfg ]; then
 		update-grub
 	fi

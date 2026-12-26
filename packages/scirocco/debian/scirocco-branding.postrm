@@ -8,6 +8,7 @@ if [ "$1" = remove ] || [ "$1" = abort-install ] || [ "$1" = disappear ]; then
 fi
 
 if [ "$1" = remove ]; then
+	rm -rf /boot/grub/themes/scirocco
 	# Takes the boot splash out of the initramfs: Plymouth uses its default one.
 	if command -v update-initramfs > /dev/null; then
 		update-initramfs -u
