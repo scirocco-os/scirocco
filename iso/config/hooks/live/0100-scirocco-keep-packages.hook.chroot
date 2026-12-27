@@ -4,17 +4,9 @@ set -e
 
 # Marks what scirocco-* pulled in as manual, so removing them keeps Niri and
 # Dux Shell.
-packages="$(
-	dpkg-query --show --showformat '${Depends}, ${Recommends}, ' \
-		scirocco-desktop scirocco-base scirocco-firmware scirocco-settings \
-		| tr ',' '\n' \
-		| sed -e 's/[(|].*//' -e 's/ //g' \
-		| grep -v -e '^$' -e '^scirocco-' \
-		| sort -u
-)"
-
-for package in ${packages}; do
-	if dpkg-query --show --showformat '${db:Status-Status}' "${package}" 2>/dev/null | grep -q '^installed$'; then
-		apt-mark manual "${package}" > /dev/null
-	fi
-done
+apt-cache depends --installed \
+	scirocco-desktop scirocco-base scirocco-firmware scirocco-settings \
+	| sed -n 's/^.*\(Depends\|Recommends\): //p' \
+	| grep -v -e '^<' -e '^scirocco-' \
+	| sort -u \
+	| xargs apt-mark manual
