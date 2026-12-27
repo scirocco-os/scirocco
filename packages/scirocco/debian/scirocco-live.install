@@ -8,6 +8,7 @@ live/calamares-branding/* usr/share/scirocco-live/calamares/branding/scirocco/
 build/calamares/* usr/share/scirocco-live/calamares/branding/scirocco/
 build/live/*.json etc/scirocco/dms/
 live/dbus/scirocco-live.conf etc/dbus-1/system.d/
+live/systemd/scirocco-localed.conf usr/lib/systemd/system/systemd-localed.service.d/
 live/bin/xdg-open usr/libexec/scirocco-live/bin/
 live/niri/live.kdl usr/share/scirocco-live/niri/
 live/niri/scirocco-niri-live usr/libexec/scirocco-live/
