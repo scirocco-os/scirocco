@@ -8,7 +8,7 @@ out=build/translations
 
 rm -rf "${out}"
 mkdir -p "${out}"
-cp -r welcome/po "${out}/po"
+cp -R welcome/po "${out}/po"
 
 for translation in "${out}"/po/*.po; do
 	language="$(basename "${translation}" .po)"
