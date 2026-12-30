@@ -33,6 +33,10 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install --yes --no-install-recommends live-build apt-utils
 
+# GRUB for BIOS changes while the image is written, after the checksums: with it
+# in the list, the check of the boot menu fails on a good medium.
+sed -i "s/stage2_eltorito/grub_eltorito/" /usr/lib/live/build/binary_checksums
+
 mkdir -p /work
 cp -a /src/auto /src/config /work/
 cd /work
