@@ -26,6 +26,11 @@ if [ -n "${crowded_disks}" ]; then
 	sudo sed -i '/^- show:/,/^- exec:/ { /- keyboard$/d; s/- partition$/&\n  - keyboard/ }' "${config}/settings.conf"
 fi
 
+# Says why the installer does not offer to install next to Windows.
+notify() {
+	dms notify --app-name "Scirocco" --app-icon scirocco-logo --urgency critical "$1" "$2"
+}
+
 # A shutdown with Fast Startup leaves Windows hibernated: if its partition
 # shrinks meanwhile, it damages its own files on waking up. The installer does
 # not offer to shrink it when this tool is missing.
@@ -35,12 +40,16 @@ for partition in $(lsblk --list --noheadings --paths --output NAME --filter 'FST
 	# Its answer for a hibernated Windows.
 	if [ $? -eq 14 ]; then
 		sudo chmod a-x /usr/sbin/ntfsresize
-		dms notify --app-name "Scirocco" --app-icon scirocco-logo --urgency critical \
-			"Windows is not completely shut down" \
+		notify "Windows is not completely shut down" \
 			"To install next to it, start Windows, choose Restart and then start Scirocco again."
 		break
 	fi
 done
+
+if lsblk --noheadings --output FSTYPE | grep --quiet BitLocker; then
+	notify "Windows is encrypted" \
+		"To install next to it, first turn off BitLocker or Device encryption in Windows."
+fi
 
 # XWayland can report a wrong zoom to the window, which is 1024x620 plus 4 of
 # borders. On a small screen it has to shrink to fit below the bar, 50 with its
