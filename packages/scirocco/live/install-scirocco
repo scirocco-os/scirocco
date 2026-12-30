@@ -2,6 +2,15 @@
 
 # calamares-install-debian with the Scirocco configuration and branding.
 
+# A second start must not touch the disk of an installation in progress.
+if pgrep --exact calamares > /dev/null; then
+	exit
+fi
+
+# On a disk in use the installer offers only the manual partitioning, as with a
+# partition opened in Files or after an installation cancelled halfway.
+sudo umount --recursive /media/*/* /tmp/calamares-root-* 2> /dev/null
+
 # The stale live-build fstab breaks partitioning.
 sudo mv /etc/fstab /etc/fstab.orig.calamares
 
