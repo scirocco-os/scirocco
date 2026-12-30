@@ -6,6 +6,7 @@
   "matugenTemplateAlacritty": false,
   "updaterCheckOnStart": true,
   "updaterNotify": true,
+  "lockBeforeSuspend": true,
   "dockConfigs": [
     {
       "id": "dock",
