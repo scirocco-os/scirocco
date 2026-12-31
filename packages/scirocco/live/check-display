@@ -1,0 +1,72 @@
+#!/bin/sh
+# Usage: check-display USER
+# Without 3D acceleration, as in many virtual machines, Niri runs without a
+# display or stops: explains it in place of the black screen.
+set -eu
+
+user="$1"
+runtime_directory="/run/user/$(id -u "${user}")"
+seconds_without_display=0
+
+show_message()
+{
+	systemctl stop greetd.service
+
+	cat > /dev/tty8 << EOF
+
+
+  Scirocco cannot show its desktop.
+
+  Niri needs a graphics card with 3D acceleration and did not find one.
+
+  In a virtual machine, turn on 3D acceleration, then start it again:
+  https://sciroccoos.org/guide/#in-a-virtual-machine
+
+  On a real computer, please report it:
+  https://github.com/scirocco-os/scirocco/issues
+
+  Ctrl+Alt+F2 opens a terminal.
+EOF
+	chvt 8
+}
+
+# A connected monitor, so that a computer started without one is left alone.
+has_monitor()
+{
+	! ls /sys/class/drm/card*-*/status > /dev/null 2>&1 ||
+		grep -qx connected /sys/class/drm/card*-*/status
+}
+
+niri_failed()
+{
+	setpriv --reuid="${user}" --regid="${user}" --init-groups \
+		env XDG_RUNTIME_DIR="${runtime_directory}" \
+		systemctl --user --quiet is-failed niri.service 2> /dev/null
+}
+
+# Niri gets all the time it needs to start: slow computers take minutes.
+while [ "${seconds_without_display}" -lt 5 ]; do
+	sleep 1
+
+	if niri_failed; then
+		break
+	fi
+
+	socket="$(find "${runtime_directory}" -maxdepth 1 -name 'niri.*.sock' 2> /dev/null | head -n 1)"
+
+	if [ -z "${socket}" ]; then
+		continue
+	fi
+
+	outputs="$(NIRI_SOCKET="${socket}" niri msg --json outputs 2> /dev/null || true)"
+
+	if [ -n "${outputs}" ] && [ "${outputs}" != '{}' ]; then
+		exit 0
+	fi
+
+	if has_monitor; then
+		seconds_without_display=$((seconds_without_display + 1))
+	fi
+done
+
+show_message

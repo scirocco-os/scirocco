@@ -1,0 +1,10 @@
+[Unit]
+Description=Explanation in place of a black screen
+ConditionKernelCommandLine=boot=live
+After=greetd.service
+
+[Service]
+ExecStart=/usr/libexec/scirocco-live/check-display scirocco
+
+[Install]
+WantedBy=graphical.target

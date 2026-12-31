@@ -2,12 +2,14 @@ live/scirocco.conf etc/live/config.conf.d/
 live/0105-scirocco-greetd usr/lib/live/config/
 live/install-scirocco usr/libexec/scirocco-live/
 live/install-firefox-language usr/libexec/scirocco-live/
+live/check-display usr/libexec/scirocco-live/
 live/calamares-install-debian.desktop usr/share/applications/
 live/calamares usr/share/scirocco-live/
 live/calamares-branding/* usr/share/scirocco-live/calamares/branding/scirocco/
 build/calamares/* usr/share/scirocco-live/calamares/branding/scirocco/
 build/live/*.json etc/scirocco/dms/
 live/dbus/scirocco-live.conf etc/dbus-1/system.d/
+live/systemd/scirocco-live-display.service usr/lib/systemd/system/
 live/systemd/scirocco-localed.conf usr/lib/systemd/system/systemd-localed.service.d/
 live/bin/xdg-open usr/libexec/scirocco-live/bin/
 live/niri/live.kdl usr/share/scirocco-live/niri/
