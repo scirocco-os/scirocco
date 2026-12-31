@@ -6,11 +6,6 @@
 
 <p align="center">A modern desktop on solid ground.</p>
 
-> [!WARNING]
-> Scirocco is a release candidate. Until the final release it is not ready for
-> production use: expect bugs. Previews are on the
-> [releases page](https://github.com/scirocco-os/scirocco/releases).
-
 Scirocco is a derivative of Debian 13 (Trixie) stable that boots into the
 [Niri](https://niri-wm.github.io/niri/) compositor with
 [Dux Shell](https://github.com/duxlabs-dev/dux-shell): a working base to start

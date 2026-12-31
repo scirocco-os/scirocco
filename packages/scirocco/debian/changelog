@@ -1,3 +1,18 @@
+scirocco (13.0) trixie; urgency=medium
+
+  * First stable release of Scirocco 13.
+  * The installer no longer shrinks a hibernated Windows, and says what to do
+    when Windows is hibernated or encrypted.
+  * The installer offers every way to install also on a disk opened in Files or
+    after a cancelled installation, and a second start does nothing.
+  * The installer offers only Btrfs and ext4, without LVM, and always shows the
+    logo while it works.
+  * The check of the boot medium no longer fails on a good one.
+  * Users can be added and removed from the settings.
+  * The screen locks on suspend, for new users only.
+
+ -- Luca Pattocchio <info@lucapattocchio.dev>  Thu, 31 Dec 2026 08:27:15 +0100
+
 scirocco (13.0~rc3) trixie; urgency=medium
 
   * The installer keeps the chosen keyboard layout however long it stays open,
