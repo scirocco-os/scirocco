@@ -81,5 +81,5 @@ jobs:
 
           gh release create "${GITHUB_REF_NAME}" release/* \
             --draft "${prerelease_flag[@]}" \
-            --title "Scirocco ${GITHUB_REF_NAME#v}" \
+            --title "${GITHUB_REF_NAME#v}" \
             --notes ""
