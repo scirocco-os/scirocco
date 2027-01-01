@@ -41,16 +41,21 @@ of them:
   [live-build](https://salsa.debian.org/live-team/live-build) for the ISO.
 - [Niri](https://niri-wm.github.io/niri/), by
   [Ivan Molodetskikh (YaLTeR)](https://github.com/YaLTeR) and contributors.
-- [Dux Labs](https://duxlabs.dev), for Dux Shell, Dux Greeter, Dux Edit,
-  Dux Calendar and their Debian packages.
+- [Dux Labs](https://duxlabs.dev), with [bbedward](https://github.com/bbedward),
+  [purian23](https://github.com/purian23) and contributors, for Dux Shell, Dux
+  Greeter, Dux Edit, Dux Calendar and the Debian packages of Niri.
 - [Calamares](https://calamares.io), the installer.
 - [GNOME](https://www.gnome.org), for Files and the other GNOME apps.
 - [openSUSE Build Service](https://build.opensuse.org), which builds and hosts
   the Scirocco packages.
 - [Rosé Pine](https://rosepinetheme.com), the palette behind the Scirocco
   look.
-- [TileOS](https://gitlab.com/tile-os/iso-builder), whose live-build setup
-  served as a structural reference.
+- [TileOS](https://tile-os.com), by
+  [Aleksey Samoilov](https://gitlab.com/Sunderland93) and contributors, whose
+  [live-build setup](https://gitlab.com/tile-os/iso-builder) was a reference for
+  the ISO.
+- [Butterbian](https://butterbian.org), by
+  [Drew (JustAGuyLinux)](https://justaguylinux.com), a Debian to learn from.
 
 Their names, logos and software belong to their respective owners.
 
