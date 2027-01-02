@@ -2,8 +2,29 @@
 
 set -e
 
+# The package is built for Debian 13.
+follow_debian_release() {
+	codename="$(sed -n 's/^VERSION_CODENAME=//p' /usr/lib/os-release.distrib)"
+	if [ -n "${codename}" ] && [ "${codename}" != trixie ]; then
+		sed -i -e "s/trixie/${codename}/" -e '/^VERSION_ID=/d' /usr/lib/os-release
+	fi
+
+	debian_keymaps=/usr/share/plymouth/themes/spinner/keymap-render.png
+	keymaps=/usr/share/plymouth/themes/scirocco/keymap-render.png
+	if [ -e "${debian_keymaps}" ] && ! cmp -s "${debian_keymaps}" "${keymaps}"; then
+		cp "${debian_keymaps}" "${keymaps}"
+		if command -v update-initramfs > /dev/null; then
+			update-initramfs -u
+		fi
+	fi
+}
+
+if [ "$1" = configure ] || [ "$1" = triggered ]; then
+	follow_debian_release
+fi
+
 if [ "$1" = configure ]; then
-	# First install only: keeps a theme chosen later.
+	# Keeps a theme chosen later.
 	if [ -z "$2" ] && command -v plymouth-set-default-theme > /dev/null; then
 		plymouth-set-default-theme scirocco
 		if command -v update-initramfs > /dev/null; then
