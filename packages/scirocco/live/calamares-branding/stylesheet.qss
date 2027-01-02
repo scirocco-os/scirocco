@@ -1,5 +1,4 @@
-/* Rosé Pine Dawn: Calamares draws the partition names in black, unreadable on
-   a dark background. */
+/* Light: Calamares always draws the partition names in black. */
 
 QWidget {
     background-color: #faf4ed;
@@ -12,7 +11,6 @@ QLabel {
     background-color: transparent;
 }
 
-/* Without the sidebar the pages reach the window edge: give them room. */
 #viewManagerStack {
     margin: 16px 20px 4px 20px;
 }
@@ -29,18 +27,18 @@ QLineEdit:focus, QComboBox:focus, QSpinBox:focus {
     border-color: #ea9d34;
 }
 
-/* Without a picture of their own the arrows are two black strokes. */
+/* The default arrows are two black strokes. */
 QSpinBox::up-button, QSpinBox::down-button {
     width: 0px;
     border: none;
 }
 
-/* Taller than the main window, they would lose their buttons off a small screen. */
+/* Keeps the buttons on a small screen. */
 #CreatePartitionDialog, #EditExistingPartitionDialog {
     max-height: 600px;
 }
 
-/* The dialog leaves room for one line of this text, which takes two. */
+/* The text takes two lines. */
 #CreatePartitionTableDialog #label {
     min-height: 34px;
 }
@@ -58,7 +56,7 @@ QListView::item:selected, QTreeView::item:selected, QTableView::item:selected {
     color: #575279;
 }
 
-/* A plain list popup, without the white scroll arrows of the menu popup. */
+/* Without the white scroll arrows. */
 QComboBox {
     combobox-popup: 0;
 }
@@ -82,7 +80,7 @@ QComboBox QAbstractItemView {
     padding: 4px;
 }
 
-/* The installation page holds the logo and the log in two hidden tabs. */
+/* The installation page has two hidden tabs. */
 QTabWidget::pane {
     border: none;
 }
@@ -209,7 +207,7 @@ QToolTip {
     border: 1px solid #dfdad9;
 }
 
-/* The Dux greeter has its own autologin setting: Calamares cannot configure it. */
+/* Calamares cannot set the autologin of the Dux greeter. */
 QCheckBox#checkBoxDoAutoLogin {
     max-height: 0px;
     min-height: 0px;

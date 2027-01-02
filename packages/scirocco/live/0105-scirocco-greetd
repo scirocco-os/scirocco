@@ -2,8 +2,6 @@
 
 . /usr/lib/live/config.sh
 
-# Live autologin, set at live boot only.
-
 Cmdline ()
 {
 	for _PARAMETER in ${LIVE_CONFIG_CMDLINE}

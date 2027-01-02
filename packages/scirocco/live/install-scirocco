@@ -1,22 +1,17 @@
 #!/bin/sh
 
-# calamares-install-debian with the Scirocco configuration and branding.
-
-# A second start must not touch the disk of an installation in progress.
 if pgrep --exact calamares > /dev/null; then
 	exit
 fi
 
-# On a disk in use the installer offers only the manual partitioning, as with a
-# partition opened in Files or after an installation cancelled halfway.
+# On a disk in use the installer offers only the manual partitioning.
 sudo umount --recursive /media/*/* /tmp/calamares-root-* 2> /dev/null
 
 # The stale live-build fstab breaks partitioning.
 sudo mv /etc/fstab /etc/fstab.orig.calamares
 
-# An MBR disk holds four primary partitions. Where three are taken, a separate
-# /boot would stop the installation halfway. Without it GRUB asks for the disk
-# password, so it has to be typed with the US layout, before the keyboard page.
+# An MBR disk holds four primary partitions: with three taken there is no room for
+# /boot, and GRUB asks for the disk password with the US layout.
 config=/usr/share/scirocco-live/calamares
 crowded_disks="$(lsblk --list --noheadings --output PKNAME \
 	--filter 'TYPE == "part" && PTTYPE == "dos" && PARTN <= 4' | uniq --count | awk '$1 > 2')"
@@ -26,18 +21,16 @@ if [ -n "${crowded_disks}" ]; then
 	sudo sed -i '/^- show:/,/^- exec:/ { /- keyboard$/d; s/- partition$/&\n  - keyboard/ }' "${config}/settings.conf"
 fi
 
-# Says why the installer does not offer to install next to Windows.
 notify() {
 	dms notify --app-name "Scirocco" --app-icon scirocco-logo --urgency critical "$1" "$2"
 }
 
-# A shutdown with Fast Startup leaves Windows hibernated: if its partition
-# shrinks meanwhile, it damages its own files on waking up. The installer does
-# not offer to shrink it when this tool is missing.
+# Shrinking a hibernated Windows damages it: without this tool the installer does
+# not offer to.
 for partition in $(lsblk --list --noheadings --paths --output NAME --filter 'FSTYPE == "ntfs"'); do
 	sudo ntfs-3g.probe --readwrite "${partition}" 2> /dev/null
 
-	# Its answer for a hibernated Windows.
+	# Hibernated.
 	if [ $? -eq 14 ]; then
 		sudo chmod a-x /usr/sbin/ntfsresize
 		notify "Windows is not completely shut down" \
@@ -51,9 +44,7 @@ if lsblk --noheadings --output FSTYPE | grep --quiet BitLocker; then
 		"To install next to it, first turn off BitLocker or Device encryption in Windows."
 fi
 
-# XWayland can report a wrong zoom to the window, which is 1024x620 plus 4 of
-# borders. On a small screen it has to shrink to fit below the bar, 50 with its
-# margins. Below 1 Qt skips some redraws.
+# Fits the window, 1024x624, below the bar. Below 1 Qt skips some redraws.
 scale="$(niri msg --json focused-output | python3 -c '
 import json
 import sys

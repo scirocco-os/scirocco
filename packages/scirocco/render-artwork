@@ -1,7 +1,5 @@
 #!/bin/sh
 
-# Renders the artwork into build/.
-
 set -e
 
 out=build
@@ -26,7 +24,6 @@ for frame in $(seq 1 30); do
 	sed "s/@ANGLE@/${angle}/" branding/plymouth/throbber.svg \
 		| rsvg-convert --output "$(printf '%s/plymouth/throbber-%04d.png' "${out}" "${frame}")"
 done
-# Password and keyboard prompts of the two-step plugin.
 for image in bullet capslock keyboard keymap-render; do
 	cp "${spinner}/${image}.png" "${out}/plymouth/"
 done
@@ -41,7 +38,6 @@ for wallpaper in branding/wallpapers/*.svg; do
 	rsvg-convert --width 3840 --height 2160 --output "${out}/wallpapers/${name}.png" "${wallpaper}"
 done
 
-# A strip of the wallpaper, from the top of the sun to the water.
 render_banner() {
 	rsvg-convert --width 1720 --height 968 --page-width 1720 --page-height 380 --top=-215 \
 		--output "${out}/welcome/$2" "branding/wallpapers/$1"
@@ -50,9 +46,8 @@ render_banner() {
 render_banner scirocco-torre-pali-dark.svg banner-dark.png
 render_banner scirocco-torre-pali-dawn.svg banner-light.png
 
-# The installer images, in the Rosé Pine Dawn colors, at twice their size on
-# screen. Calamares fits the welcome image to the page width: the empty sides
-# keep the logo as large as on the other pages.
+# Rosé Pine Dawn, at twice the size on screen. The empty sides of the welcome
+# image keep its logo as large as on the other pages.
 sed -e "s/#ebbcba/#d7827e/g" -e "s/#f6c177/#ea9d34/g" -e "s/#eb6f92/#b4637a/g" "${logo}" \
 	> "${out}/calamares/logo.svg"
 rsvg-convert --width 320 --output "${out}/calamares/scirocco-logo.png" "${out}/calamares/logo.svg"

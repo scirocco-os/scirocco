@@ -1,2 +1,1 @@
-# The repositories change together with their keys.
 scirocco-archive-keyring: package-installs-apt-sources [etc/apt/sources.list.d/*]

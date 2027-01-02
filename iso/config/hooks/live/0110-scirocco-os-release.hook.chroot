@@ -2,5 +2,5 @@
 
 set -e
 
-# live-build replaces this base-files symlink with a static copy.
+# live-build replaces this symlink with a copy.
 ln -sf ../usr/lib/os-release /etc/os-release

@@ -1,8 +1,7 @@
 #!/bin/sh
 set -e
 
-# The ISO build starts with its own copies of the repositories: apt refuses the
-# same address with two different keys.
+# apt refuses the copies of the ISO build: same address, different keys.
 if [ "$1" = configure ]; then
 	rm -f \
 		/etc/apt/sources.list.d/scirocco.list \

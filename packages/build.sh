@@ -16,7 +16,6 @@ builder_image="${BUILDER_IMAGE:-debian:trixie}"
 rm -rf "${output_dir}"
 mkdir -p "${output_dir}"
 
-# Expanded inside the container.
 # shellcheck disable=SC2016
 build_script='
 set -euo pipefail

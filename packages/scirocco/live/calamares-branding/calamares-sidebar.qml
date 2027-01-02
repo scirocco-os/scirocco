@@ -1,7 +1,6 @@
 import QtQuick 2.0;
 import io.calamares.ui 1.0;
 
-// The installer steps, as a bar above the pages: done, current, still to come.
 Rectangle {
     height: 52
     color: "#faf4ed"
@@ -26,7 +25,7 @@ Rectangle {
                 Text {
                     id: label
                     anchors.centerIn: parent
-                    // The model does not announce a language change, the button label does.
+                    // nextLabel refreshes the text when the language changes.
                     text: ViewManager.nextLabel && ViewManager.data(ViewManager.index(index, 0))
                     color: parent.current ? "#191724" : (parent.done ? "#575279" : "#9893a5")
                 }

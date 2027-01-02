@@ -1,4 +1,4 @@
-// The module list is the default one: a configuration file has to repeat it.
+// The modules are the default ones.
 {
   "logo": {
     "type": "file",

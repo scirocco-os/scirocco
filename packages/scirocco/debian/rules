@@ -8,8 +8,6 @@ include /usr/share/dpkg/pkg-info.mk
 override_dh_auto_build:
 	./render-artwork
 	./build-translations
-	# The live session starts in light mode like the installer, pins the
-	# installer, hides the niri reload toasts and stays silent about updates.
 	mkdir -p build/live
 	jq '.isLightMode = true | .wallpaperPath = .wallpaperPathLight | .dockPins.dock |= ["calamares-install-debian"] + . | .showConfigReloadToast = false' \
 		settings/dms/session.json > build/live/session.json
@@ -20,10 +18,9 @@ override_dh_auto_clean:
 	rm -rf build
 
 execute_after_dh_install:
-	# As in the names of the tag and of the ISO.
 	sed -i 's/@VERSION@/$(subst ~,-,$(DEB_VERSION_UPSTREAM))/' \
 		debian/scirocco-branding/usr/lib/os-release \
 		debian/scirocco-live/usr/share/scirocco-live/calamares/branding/scirocco/branding.desc
-	# Only alphas, betas and release candidates have a tilde in the version.
+	# Only pre-releases have a tilde.
 	$(if $(findstring ~,$(DEB_VERSION_UPSTREAM)),,sed -i '/^RELEASE_TYPE=/d' \
 		debian/scirocco-branding/usr/lib/os-release)

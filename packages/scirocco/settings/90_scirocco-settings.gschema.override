@@ -1,3 +1,2 @@
-# The GNOME accent closest to the gold of the Scirocco theme.
 [org.gnome.desktop.interface:niri]
 accent-color='yellow'

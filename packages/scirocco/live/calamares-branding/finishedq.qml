@@ -2,9 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import io.calamares.ui 1.0
 
-// The last page, with the texts of the "finished" module and the logo.
-// QML pages are not told about a language change: the texts depend on the label
-// of the quit button, which changes on this page.
+// quitLabel refreshes the texts when the language changes.
 Rectangle {
     color: "#faf4ed"
 
@@ -59,7 +57,7 @@ Rectangle {
         id: restart
 
         visible: !config.failed
-        // Without the marker of the shortcut key, as in "&Restart" or "(&R)".
+        // Drops the shortcut marker, "&Restart" or "(&R)".
         text: ViewManager.quitLabel
             && qsTranslate("FinishedPage", "&Restart now").replace(/\(&.\)|&/, "")
         checked: config.restartNowWanted
@@ -68,7 +66,7 @@ Rectangle {
         anchors.bottomMargin: 24
         anchors.horizontalCenter: parent.horizontalCenter
 
-        // The checkbox of stylesheet.qss.
+        // As in stylesheet.qss.
         indicator: Rectangle {
             x: restart.leftPadding
             anchors.verticalCenter: parent.verticalCenter

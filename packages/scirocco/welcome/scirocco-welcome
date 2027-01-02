@@ -17,7 +17,6 @@ TEXT_DOMAIN = "scirocco-welcome"
 THEME_FILE = "/usr/share/scirocco/dms/theme.json"
 BANNER_FILE = "/usr/share/scirocco/welcome/banner-{mode}.png"
 
-# Languages and texts without a translation stay in English.
 _ = gettext.translation(TEXT_DOMAIN, fallback=True).gettext
 
 SHELL_ACTIONS = [

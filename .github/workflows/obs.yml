@@ -29,7 +29,6 @@ jobs:
         if: github.ref_type == 'tag'
         run: ./.github/check-tag
 
-      # Release tags go to the main project, other pushes to :dev with a +ci version.
       - name: Choose the OBS project
         run: |
           if [ "${GITHUB_REF_TYPE}" = tag ]; then

@@ -17,7 +17,7 @@ Vcs-Git: https://github.com/scirocco-os/scirocco.git
 Rules-Requires-Root: no
 
 # xwayland: xwayland-satellite runs it without depending on it.
-# fonts-noto-* instead of fonts-noto, which recommends the extra fonts too.
+# fonts-noto would bring the extra fonts too.
 # ffmpeg: Dux Shell uses it for video wallpapers without declaring it.
 Package: scirocco-desktop
 Section: metapackages
@@ -108,7 +108,6 @@ Description: Scirocco base system tools
  synchronization, keyboard layout configuration and automatic updates of a
  Scirocco system. Favors zram swap and stops stuck services after 30 seconds.
 
-# The files are in /etc, so removing the package keeps Dux Shell updated.
 Package: scirocco-archive-keyring
 Architecture: all
 Depends:

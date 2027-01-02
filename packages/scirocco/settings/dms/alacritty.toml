@@ -1,5 +1,4 @@
-# Dux Shell renders this matugen template into the Alacritty theme: the base
-# colors follow the Dux theme, the ANSI ones are Rosé Pine or Rosé Pine Dawn.
+# matugen template, rendered by Dux Shell.
 [colors.primary]
 background = '{{colors.background.default.hex}}'
 foreground = '{{colors.on_surface.default.hex}}'

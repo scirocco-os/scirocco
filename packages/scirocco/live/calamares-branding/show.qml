@@ -1,6 +1,5 @@
 import QtQuick
 
-// The page shown during the installation.
 Rectangle {
     color: "#faf4ed"
 
@@ -11,7 +10,7 @@ Rectangle {
         fillMode: Image.PreserveAspectFit
         mipmap: true
         anchors.centerIn: parent
-        // The same place as on the first and last pages.
+        // As on the first and last pages.
         anchors.verticalCenterOffset: 66
     }
 }

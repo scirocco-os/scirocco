@@ -1,7 +1,6 @@
 #!/bin/sh
 # Usage: scirocco-dms-look CONFIG_HOME STATE_HOME
-# Seeds the Scirocco look for Dux Shell. /etc/scirocco/dms overrides the
-# packaged files.
+# /etc/scirocco/dms overrides the packaged files.
 set -eu
 
 config_dir="$1/dms"
@@ -21,8 +20,7 @@ mkdir -p "$config_dir" "$state_dir" "$flag_dir"
 cp "$(source_of settings.json)" "$config_dir/"
 cp --update=none "$(source_of session.json)" "$state_dir/"
 
-# The Alacritty theme template, in place of the Dux one that settings.json
-# turns off. Copied, so the drop-in still works without scirocco-settings.
+# Copied, to work without scirocco-settings too.
 matugen_dir="$1/matugen/dms"
 mkdir -p "$matugen_dir/configs"
 cp "$(source_of alacritty.toml)" "$matugen_dir/scirocco-alacritty.toml"
@@ -35,7 +33,7 @@ EOF
 # Read by scirocco-welcome.
 touch "$flag_dir/welcome"
 
-# Dux would show its release notes: mark them seen.
+# Marks the Dux release notes as seen.
 release_line="$(dms version | sed -n 's/^dms v\([0-9]*\.[0-9]*\).*/\1/p')"
 if [ -n "$release_line" ]; then
 	echo "$release_line" > "$config_dir/.changelog-$release_line"

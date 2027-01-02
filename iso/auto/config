@@ -2,7 +2,6 @@
 
 set -e
 
-# Native builds only: the ISO gets the architecture of the build container.
 architecture="$(dpkg --print-architecture)"
 
 case "${architecture}" in

@@ -1,5 +1,3 @@
-// The Dux Shell updater waits for an automatic update instead of failing.
+// For the Dux Shell updater.
 DPkg::Lock::Timeout "300";
-// It runs "apt-get upgrade", which holds back the updates that need a new
-// package.
 APT::Get::Upgrade-Allow-New "true";

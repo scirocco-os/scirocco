@@ -1,7 +1,6 @@
 #!/bin/sh
 
-# Fails when the pushed tag is not the version in debian/changelog. Git tags
-# cannot hold "~": v13.0-alpha1 stands for 13.0~alpha1.
+# Git tags cannot hold "~": v13.0-alpha1 stands for 13.0~alpha1.
 
 set -e
 

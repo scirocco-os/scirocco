@@ -22,9 +22,9 @@ images:
     productIcon: "scirocco-logo.png"
     productWelcome: "welcome.png"
 slideshow: "show.qml"
-# 2 loads it in advance, and with a busy processor the page can stay blank.
+# 2 can leave the page blank on a busy processor.
 slideshowAPI: 1
-# Required by Calamares, but calamares-sidebar.qml has its own colors.
+# Required but unused: see calamares-sidebar.qml.
 style:
     SidebarBackground: "#faf4ed"
     SidebarText: "#575279"

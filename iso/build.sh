@@ -24,7 +24,6 @@ fi
 
 mkdir -p "${output_dir}"
 
-# Expanded inside the container.
 # shellcheck disable=SC2016
 build_script='
 set -euo pipefail
@@ -33,8 +32,7 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install --yes --no-install-recommends live-build apt-utils
 
-# GRUB for BIOS changes while the image is written, after the checksums: with it
-# in the list, the check of the boot menu fails on a good medium.
+# GRUB for BIOS changes after the checksums: leaves it out of the list.
 sed -i "s/stage2_eltorito/grub_eltorito/" /usr/lib/live/build/binary_checksums
 
 mkdir -p /work
@@ -43,12 +41,11 @@ cd /work
 mkdir -p config/packages.chroot
 cp /packages/scirocco-*.deb config/packages.chroot/
 
-# The live boot menu uses the GRUB theme of scirocco-branding.
 dpkg-deb --extract /packages/scirocco-branding_*.deb /tmp/branding
 mkdir -p config/bootloaders/grub-pc/live-theme
 cp /tmp/branding/usr/share/grub/themes/scirocco/* config/bootloaders/grub-pc/live-theme/
 
-# scirocco-archive-keyring replaces these copies with its own files.
+# Replaced later by the files of scirocco-archive-keyring.
 dpkg-deb --extract /packages/scirocco-archive-keyring_*.deb /tmp/repositories
 awk "/^URIs:/ { print \"deb \" \$2 \" /\" }" /tmp/repositories/etc/apt/sources.list.d/*.sources \
 	> config/archives/scirocco.list.chroot
@@ -56,7 +53,6 @@ for key in /tmp/repositories/etc/apt/keyrings/*.asc; do
 	cp "${key}" "config/archives/$(basename "${key}" .asc).key.chroot"
 done
 
-# The cached bootstrap is only good for its own architecture.
 architecture="$(dpkg --print-architecture)"
 mkdir -p "/cache/${architecture}"
 ln -s "/cache/${architecture}" cache

@@ -1,5 +1,4 @@
-// Automatic updates cover the Scirocco packages too. Dux Shell stays with its
-// own updater.
+// Dux Shell has its own updater.
 Unattended-Upgrade::Origins-Pattern {
 	"label=home:scirocco-os";
 };

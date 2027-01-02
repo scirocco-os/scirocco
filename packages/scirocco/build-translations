@@ -1,7 +1,5 @@
 #!/bin/sh
 
-# Compiles the translations of the welcome window into build/translations/.
-
 set -e
 
 out=build/translations

@@ -1,7 +1,6 @@
 #!/bin/sh
 # Usage: check-display USER
-# Without 3D acceleration, as in many virtual machines, Niri runs without a
-# display or stops: explains it in place of the black screen.
+# Without 3D acceleration Niri leaves a black screen: explains it.
 set -eu
 
 user="$1"
@@ -30,7 +29,6 @@ EOF
 	chvt 8
 }
 
-# A connected monitor, so that a computer started without one is left alone.
 has_monitor()
 {
 	! ls /sys/class/drm/card*-*/status > /dev/null 2>&1 ||
@@ -44,7 +42,7 @@ niri_failed()
 		systemctl --user --quiet is-failed niri.service 2> /dev/null
 }
 
-# Niri gets all the time it needs to start: slow computers take minutes.
+# Without a time limit: slow computers take minutes.
 while [ "${seconds_without_display}" -lt 5 ]; do
 	sleep 1
 

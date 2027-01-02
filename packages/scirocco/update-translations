@@ -1,8 +1,5 @@
 #!/bin/sh
 
-# Collects the texts of the welcome window into the .pot template and brings
-# the .po files up to date with it.
-
 set -e
 
 cd "$(dirname "$0")/welcome"
